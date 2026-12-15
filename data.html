@@ -318,6 +318,21 @@ html{overflow-y:scroll}
 .apit td{border-bottom:1px solid var(--line);padding:9px 10px;color:var(--ink);vertical-align:middle}.apit tr:last-child td{border-bottom:0}.apit b{color:var(--head);font-weight:700}
 .apk{display:inline-block;color:#fff;border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:700}.apit a{color:#7a5534;font-weight:700;text-decoration:none;white-space:nowrap}.apit a:hover{text-decoration:underline}
 .ct a.lk{margin-left:auto;font-size:12.5px;font-weight:700;color:#7a5534;text-decoration:none}
+
+.apg{display:grid;grid-template-columns:280px minmax(0,1fr) 300px;gap:14px;align-items:start}
+.apl{display:flex;flex-direction:column;gap:8px}
+.apl button{display:flex;flex-direction:column;gap:2px;text-align:left;background:#fff;border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.apl button:hover{background:var(--soft)}.apl button.on{border-color:#7a5534;background:#fbf7f2}
+.apl em{font-style:normal;font-size:11px;font-weight:700}.apl b{font-size:13.5px;color:var(--head)}.apl code{font-size:11px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.apd .aph{display:flex;align-items:center;gap:8px}.apm{background:#3a2818;color:#fff;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:800}
+.apd .aph code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:var(--head);font-weight:700}.apd p{font-size:13.5px;color:var(--ink);margin:10px 0 4px;line-height:1.6}
+.apd .subhead,.apr .subhead{font-size:13.5px;font-weight:800;color:var(--head);margin:16px 0 6px}.apr .subhead{margin-top:0}
+.apr label{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 4px}.apv{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:12.5px;font-family:ui-monospace,Consolas,monospace;color:var(--ink);word-break:break-all}
+.apc{background:#2b2118;color:#f3e9dc;border-radius:8px;padding:10px 12px;font-size:11.5px;white-space:pre-wrap;word-break:break-all;margin:0}
+.apb{display:flex;gap:8px;margin-top:10px}.apb button,.apb a{flex:1;text-align:center;border-radius:8px;padding:8px 0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.apb button{background:#7a5534;color:#fff;border:0}.apb a{border:1.5px solid #7a5534;color:#7a5534}
+.apr .lk2{display:block;margin-top:12px;font-size:12.5px;font-weight:700;color:#7a5534;text-decoration:none}
+@media (max-width:1100px){.apg{grid-template-columns:minmax(0,1fr)}.apl{max-height:none}}
 </style>
 <style>
 .vsw{position:sticky;top:8px;z-index:50;display:flex;gap:6px;justify-content:center;margin:14px 0}
@@ -385,6 +400,6 @@ html{overflow-y:scroll}
 <script src="common.js?v=2110"></script>
 <script src="data/platform.js"></script>
 <script>document.write('<script src="data/dash_data.js?t=' + Date.now() + '"><\/script>');</script>
-<script src="data_page.js?v=17"></script>
+<script src="data_page.js?v=18"></script>
 </body>
 </html>

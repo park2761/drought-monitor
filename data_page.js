@@ -269,27 +269,51 @@
     return '<div class="mbar"><span class="ml0">기준 월</span><button type="button" data-mm="-1" aria-label="이전 달"' + (i <= 0 ? ' disabled' : '') + '>‹</button><select id="mselY" aria-label="기준 연도">' + ys.map(function (x) { return '<option value="' + x + '"' + (x === y ? ' selected' : '') + '>' + x + '년</option>'; }).join('') + '</select><select id="mselM" aria-label="기준 월">' +
       ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(function (mm) { var ok = MS.indexOf(y + '-' + mm) >= 0; return '<option value="' + mm + '"' + (ok ? '' : ' disabled') + (TM.slice(5) === mm ? ' selected' : '') + '>' + (+mm) + '월</option>'; }).join('') + '</select><button type="button" data-mm="1" aria-label="다음 달"' + (i >= MS.length - 1 ? ' disabled' : '') + '>›</button></div>'; }
   function setMonth(m) { if (MS.indexOf(m) < 0) return; TM = m; ST.rx = null; TODAY = eom(m); WFS = P.wf.series.filter(function (r) { return r[0] <= TODAY; }); render(); }
+  var APIS = (function () {
+    var Y = ['year', '조회 대상 연도 (YYYY)'], Mo = ['month', '조회 대상 월 (M)'], LOC = ['location', '조회 대상 지역명', '강릉'], DAM = ['damName', '조회 대상 댐 명칭', '합천'];
+    var R0 = [['result', 'String', '결과 상태 (SUCCESS 또는 ERROR)']], ER = [['error', 'Object | null', '오류 발생 시 code, message, data를 포함합니다.']];
+    function rs(a) { return R0.concat(a, ER); }
+    return [
+      ['농산물', '월간 시장 가격 및 반입량 예측 정보', 'agrimarket/market-price', '특정 지역의 특정 연월에 대한 농산물 예측 가격, 반입량 및 전년 대비 변동 추이를 조회합니다.', [Y, Mo, LOC],
+        rs([['data.year', 'String', '예측 연도'], ['data.month', 'String', '예측 월'], ['data.location', 'String', '지역명'], ['data.priceInfo', 'Object', '가격 관련 예측 정보 (하한/상한가, 전년평균, 변동률 등)'], ['data.volumeInfo', 'Object', '반입량 관련 예측 정보 (하한/상한량, 전년평균, 변동률 등)']])],
+      ['농산물', '일자별 가격 예측 정보', 'agrimarket/daily-price', '특정 연월의 일자별 농산물 가격 예측치와 전년 대비 변동 정보를 조회합니다.', [Y, Mo, LOC],
+        rs([['data.location', 'String', '지역명'], ['data.item', 'String', '품목명'], ['data.variety', 'String', '품종명'], ['data.calendarData', 'List', '일자별 예측 데이터 상세 리스트'], ['data.calendarData[].predictionDate', 'LocalDate', '예측 기준 일자'], ['data.calendarData[].predictedPrice', 'Integer', '예측 가격'], ['data.calendarData[].changeDescription', 'String', '변동 내용 설명']])],
+      ['농산물', '일간 시장 반입량 및 가격 트렌드', 'agrimarket/daily-market', '특정 연월의 일별 시장 반입량과 평균 도매가격 추이를 조회합니다.', [Y, Mo, LOC],
+        rs([['data.monthlyTrend', 'List', '일별 트렌드 데이터 리스트'], ['data.monthlyTrend[].trendDate', 'LocalDate', '데이터 기준 일자'], ['data.monthlyTrend[].marketVolume', 'Long', '시장 반입량'], ['data.monthlyTrend[].avgWholesalePrice', 'Integer', '평균 도매가격']])],
+      ['신선식품', '신선 채소 물가지수', 'freshfood/fresh-vegetable', '지역별 신선 채소 물가지수 현황과 등급별 요약 통계를 제공합니다.', [Y, Mo],
+        rs([['data.baseDate', 'String', '데이터 기준 일자 (YYYY-MM-DD)'], ['data.provinceData', 'List', '지역별 물가지수 및 등급 정보'], ['data.provinceData[].code', 'Number', '지역 코드'], ['data.provinceData[].province', 'String', '시도명'], ['data.provinceData[].freshVegetableIndex', 'Number', '신선 채소 물가지수'], ['data.provinceData[].grade', 'String', '등급'], ['data.summary', 'Object', '등급별 지역 수 카운트 (veryHigh, high, normal, low, veryLow)']])],
+      ['신선식품', '신선 과실 물가지수', 'freshfood/fresh-fruit', '지역별 신선 과실 물가지수 현황과 등급별 요약 통계를 제공합니다.', [Y, Mo],
+        rs([['data.baseDate', 'String', '데이터 기준 일자 (YYYY-MM-DD)'], ['data.provinceData', 'List', '지역별 물가지수 및 등급 정보'], ['data.provinceData[].freshFruitIndex', 'Number', '신선 과실 물가지수'], ['data.summary', 'Object', '등급별 지역 수 카운트 (veryHigh, high, normal, low, veryLow)']])],
+      ['수력발전', '댐별 월간 예측 정보', 'hydropower/monthly-predict', '특정 댐의 월간 예상 발전량 및 예상 저수량 범위를 조회합니다.', [Y, Mo, DAM],
+        rs([['data.damName', 'String', '댐 이름'], ['data.damCode', 'String', '댐 코드'], ['data.predictedPowerGenerationDto', 'Object', '예상 발전량 정보 (하한/상한)'], ['data.predictedWaterStorageDto', 'Object', '예상 저수량 정보 (하한/상한)']])],
+      ['수력발전', '댐별 월간 비교 데이터', 'hydropower/monthly-comparison', '특정 댐의 전년 동월 및 전월 대비 발전량, 평균 저수량 비교 데이터를 제공합니다.', [Y, Mo, DAM],
+        rs([['data.damName', 'String', '댐 이름'], ['data.damCode', 'String', '댐 코드'], ['data.hydroGenerationLastYearMonthDto', 'Object', '전년 동월 대비 발전량 실적 및 변동률'], ['data.hydroGenerationLastMonthDto', 'Object', '전월 대비 발전량 실적 및 변동률'], ['data.averageWaterStorageLastMonthDto', 'Object', '전월 대비 평균 저수량 및 변동률']])],
+      ['수력발전', '댐별 월간 발전 실적', 'hydropower/monthly-generation', '선택한 연도의 월별 계획 발전량 대비 실제 발전량 실적 리스트를 조회합니다.', [Y, DAM],
+        rs([['data.damName', 'String', '댐 이름'], ['data.monthlyGenerationDto', 'List', '월별 발전 실적 리스트'], ['data.monthlyGenerationDto[].year', 'String', '실적 연도'], ['data.monthlyGenerationDto[].month', 'String', '실적 월'], ['data.monthlyGenerationDto[].plannedMwh', 'Integer', '계획 발전량 (MWh)'], ['data.monthlyGenerationDto[].actualMwh', 'Integer', '실제 발전량 (MWh)']])],
+      ['수력발전', '댐별 월간 저수 현황', 'hydropower/monthly-reservoir', '선택한 연도의 월별 평균 수위 및 저수량 현황 리스트를 조회합니다.', [Y, DAM],
+        rs([['data.damName', 'String', '댐 이름'], ['data.damCode', 'String', '댐 코드'], ['data.monthlyReservoirStatusDto', 'List', '월별 저수 현황 리스트'], ['data.monthlyReservoirStatusDto[].waterLevelElm', 'Integer', '평균 수위 (EL.m)'], ['data.monthlyReservoirStatusDto[].waterStorageMcm', 'Integer', '저수량 (백만m3)']])],
+      ['산불위험', '산불 위험 지수 예보', 'wild-fire-risk/forecast', '특정 일시 기준 향후 3일간의 시군구별 산불 위험 등급 예보를 조회합니다.', [['year', '연도'], ['month', '월'], ['day', '일']],
+        rs([['data', 'List', '3일치 예보 데이터 리스트'], ['data[].targetDate', 'String', '예보 타겟 일자'], ['data[].targetTime', 'String', '예보 타겟 시간'], ['data[].regionData', 'List', '지역별 위험 지수 및 등급 (very_high, high, moderate, low)'], ['data[].regionData[].regionCode', 'String', '시군구 지역 코드'], ['data[].regionData[].riskLevel', 'String', '위험 등급'], ['data[].regionData[].indexValue', 'Number', '위험 지수']])],
+      ['산불위험', '산불 관련 뉴스 기사', 'wild-fire-risk/news-article', '특정 연월에 발생한 산불 관련 주요 뉴스 기사 및 감성 분석 키워드를 조회합니다.', [['year', '연도'], ['month', '월']],
+        rs([['data[].id', 'int', '고유 ID'], ['data[].publishDate', 'String', '발행 일자'], ['data[].title', 'String', '기사 제목'], ['data[].linkUrl', 'String', '기사 원문 링크'], ['data[].provinceName', 'String', '광역지자체명'], ['data[].cityName', 'String', '기초지자체명'], ['data[].category', 'String', '뉴스 카테고리'], ['data[].sentiment', 'String', '감정 분류 (긍정/부정/중립)'], ['data[].keywords', 'String', '기사 핵심 키워드']])]];
+  })();
   function dApi() {
-    var B = 'https://open-api.infradna.io.kr/api/v1/', y = NM.slice(0, 4), m = String(+NM.slice(5)), pm = String(+addM(NM, -1).slice(5)), py = addM(NM, -1).slice(0, 4);
-    var A = [
-      ['농산물', '월간 시장 가격·반입량 예측', 'agrimarket/market-price', 'year, month, location', 'year=' + y + '&month=' + m + '&location=강릉'],
-      ['농산물', '일자별 가격 예측', 'agrimarket/daily-price', 'year, month, location', 'year=' + y + '&month=' + m + '&location=강릉'],
-      ['농산물', '일간 시장 반입량·가격 추이', 'agrimarket/daily-market', 'year, month, location', 'year=' + y + '&month=' + m + '&location=강릉'],
-      ['신선식품', '신선 채소 물가지수 (시도별)', 'freshfood/fresh-vegetable', 'year, month', 'year=' + py + '&month=' + pm],
-      ['신선식품', '신선 과실 물가지수 (시도별)', 'freshfood/fresh-fruit', 'year, month', 'year=' + py + '&month=' + pm],
-      ['수력발전', '댐별 월간 발전량·저수량 예측', 'hydropower/monthly-predict', 'year, month, damName', 'year=' + y + '&month=' + m + '&damName=합천'],
-      ['수력발전', '댐별 전월·전년 대비 비교', 'hydropower/monthly-comparison', 'year, month, damName', 'year=' + py + '&month=' + pm + '&damName=합천'],
-      ['수력발전', '댐별 월간 발전 실적 (누계)', 'hydropower/monthly-generation', 'year, damName', 'year=' + y + '&damName=합천'],
-      ['수력발전', '댐별 월간 수위·저수량', 'hydropower/monthly-reservoir', 'year, damName', 'year=' + y + '&damName=합천'],
-      ['산불위험', '시군구 산불위험지수 예보', 'wild-fire-risk/forecast', '없음', ''],
-      ['산불위험', '산불 관련 뉴스 기사', 'wild-fire-risk/news-article', 'year, month', 'year=' + y + '&month=' + m]];
+    var B = 'https://open-api.infradna.io.kr/api/v1/', i = ST.api || 0, a = APIS[i];
+    var dv = { year: NM.slice(0, 4), month: String(+NM.slice(5)), day: String(+NOW.slice(8, 10)) };
+    if (/freshfood|comparison/.test(a[2])) { var pm = addM(NM, -1); dv.year = pm.slice(0, 4); dv.month = String(+pm.slice(5)); }
+    var qs = a[4].map(function (p) { return p[0] + '=' + encodeURIComponent(p[2] || dv[p[0]]); }).join('&'), url = B + a[2] + (qs ? '?' + qs : '');
     var CC = { '농산물': '#5f8a4a', '신선식품': '#d9902f', '수력발전': '#2f5fb3', '산불위험': '#c8352b' };
-    function url(a) { return B + a[2] + (a[4] ? '?' + a[4] : ''); }
-    return '<div class="ct"><h2>Open API</h2><small>출처 : 가뭄영향정보플랫폼 · 인증키 없이 공개 조회</small><a class="lk" href="https://infradna.io.kr/?view=api" target="_blank" rel="noopener">API 센터 바로가기 ›</a></div>' +
-      '<section class="cc"><div class="apin">기본 주소 <code>' + B + '</code> · 모든 요청은 GET, 응답은 JSON <code>{ result, data, error }</code> · 지역 예 : 강릉·합천 · 댐 예 : ' + DAMS.join('·') + '</div>' +
-      '<table class="apit"><thead><tr><th>분야</th><th>제공 정보</th><th>엔드포인트</th><th>요청 값</th><th>예시</th></tr></thead><tbody>' +
-      A.map(function (a) { return '<tr><td><span class="apk" style="background:' + CC[a[0]] + '">' + a[0] + '</span></td><td><b>' + a[1] + '</b></td><td><code>/' + a[2] + '</code></td><td>' + a[3] + '</td><td><a href="' + esc(url(a)) + '" target="_blank" rel="noopener">결과 보기 ›</a></td></tr>'; }).join('') +
-      '</tbody></table><div class="dnote" style="margin-top:10px">예시를 누르면 새 창에서 응답(JSON)이 열립니다</div></section>';
+    var cnt = {}; APIS.forEach(function (x) { cnt[x[0]] = (cnt[x[0]] || 0) + 1; });
+    return '<div class="ct"><h2>Open API 센터</h2><small>' + Object.keys(cnt).map(function (k) { return k + ' ' + cnt[k] + '종'; }).join(' · ') + ' 엔드포인트 제공 · 출처 : 가뭄영향정보플랫폼</small></div>' +
+      '<div class="apg"><div class="apl">' + APIS.map(function (x, j) { return '<button type="button" data-api="' + j + '" class="' + (j === i ? 'on' : '') + '"><em style="color:' + CC[x[0]] + '">' + x[0] + '</em><b>' + x[1] + '</b><code>GET /api/v1/' + x[2] + '</code></button>'; }).join('') + '</div>' +
+      '<section class="cc apd"><div class="aph"><span class="apm">GET</span><code>/api/v1/' + a[2] + '</code></div><p>' + a[3] + '</p>' +
+      '<div class="subhead">Request Parameters</div><table class="apit"><thead><tr><th>이름</th><th>위치</th><th>타입</th><th>필수</th><th>예시 값</th><th>설명</th></tr></thead><tbody>' +
+      a[4].map(function (p) { return '<tr><td><b>' + p[0] + '</b></td><td>query</td><td>String</td><td>N</td><td>' + (p[2] || dv[p[0]]) + '</td><td>' + p[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="subhead">Response Data</div><table class="apit"><thead><tr><th>필드명</th><th>타입</th><th>설명</th></tr></thead><tbody>' +
+      a[5].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></section>' +
+      '<section class="cc apr"><div class="subhead">요청 예시</div><label>method</label><div class="apv">GET</div><label>path</label><div class="apv">/api/v1/' + a[2] + (qs ? '?' + esc(decodeURIComponent(qs)) : '') + '</div>' +
+      '<label>curl</label><pre class="apc">curl \\\n  "' + esc(url) + '"</pre><div class="apb"><button type="button" data-copy="' + esc('curl "' + url + '"') + '">curl 복사</button><a href="' + esc(url) + '" target="_blank" rel="noopener">결과 보기 ›</a></div>' +
+      '<div class="subhead" style="margin-top:16px">인증 상태</div><div class="apv">인증키 없이 공개 조회</div><a class="lk2" href="https://infradna.io.kr/?view=api" target="_blank" rel="noopener">플랫폼 API 센터 바로가기 ›</a></section></div>';
   }
   function renderD() {
     var T = [['sum', '종합 현황', '정형 데이터', '가뭄 영향 지표와 리포트 한눈에'], ['idx', '예측·지수', '정형 데이터', '농산물·발전량 예측, 산불·물가 지수'], ['rep', '가뭄영향 리포트', '비정형 데이터', '뉴스 기사로 본 월별 가뭄 영향'], ['docs', '가뭄 자료실', '비정형 데이터', '보고서·정책·연구 자료'], ['api', 'Open API', 'API', '']];
@@ -329,6 +353,8 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-v]'); if (t && t.closest('.vsw')) { ST.v = t.getAttribute('data-v'); document.querySelectorAll('.vsw button').forEach(function (b) { b.classList.toggle('on', b === t); }); render(); return; }
+    t = e.target.closest('[data-api]'); if (t) { ST.api = +t.getAttribute('data-api'); render(); return; }
+    t = e.target.closest('[data-copy]'); if (t) { var v = t.getAttribute('data-copy'); try { navigator.clipboard.writeText(v); } catch (x) {} t.textContent = '복사됨'; setTimeout(function () { t.textContent = 'curl 복사'; }, 1200); return; }
     t = e.target.closest('[data-rs]'); if (t) { var rs = t.getAttribute('data-rs'); ST.rs = ST.rs === rs ? '' : rs; render(); return; }
     t = e.target.closest('[data-rx]'); if (t) { var mx = t.getAttribute('data-rx'), cur = ST.rx == null ? (P.rep.filter(function (r) { return r.m <= TM; })[0] || {}).m : ST.rx; ST.rx = cur === mx ? '' : mx; render(); return; }
     t = e.target.closest('[data-mm]'); if (t) { setMonth(MS[MS.indexOf(TM) + (+t.getAttribute('data-mm'))]); return; }
