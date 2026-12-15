@@ -266,6 +266,12 @@ button.smw .bd{font-size:11px;padding:0 6px;border-radius:5px;font-weight:700}
 .t1rain.t1c{background:var(--panel)!important;padding:12px 16px!important}.t1rain .g>div{background:var(--soft)!important}
 .t1past{gap:10px!important}.t1p{background:var(--panel)!important;box-shadow:var(--shadow);border-radius:12px!important}
 .t1grid .t1rh{flex-wrap:wrap;row-gap:2px}.t1grid .t1rh h2{white-space:nowrap}.t1grid .t1tr{flex-basis:100%}
+.t1rr .h small{font-weight:500;font-size:11px;color:var(--muted);margin-left:6px}.t1rain .g b{color:var(--head)!important}.t1rain .g b.t{font-size:15px!important}.t1rr p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+.t1tab{font-size:11px;font-weight:700;background:var(--head);color:#fff;border-radius:99px;padding:1px 9px;margin-left:auto}
+.wm2{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}.wm2 em{font-style:normal;font-size:10px;color:var(--muted)}.wm2 .b{height:7px;background:#e9e2d9;border-radius:99px;overflow:hidden}.wm2 .b i{display:block;height:100%;background:#7a5534}.wm2 b{text-align:right}
+.t1past.one{grid-template-columns:1fr!important}
+@media (max-height:720px){.t1 .mstrip .c{height:19px!important}.t1c{padding:9px 14px!important}.t1big{padding:8px 10px}.t1big b{font-size:22px}.t1kv{padding:5px 2px}.t1p{padding:7px 12px!important}.t1p b{font-size:19px}}
+.t1rain .wm2 b{font-size:13px!important;color:var(--head)!important;font-weight:800}.wm2 .b:empty{background:transparent}
 </style>
 </head>
 <body>
@@ -993,7 +999,7 @@ text.imp{font-weight:800;fill:#12202a;stroke:#fff;paint-order:stroke;text-anchor
   </section>
 </div>
 
-<script>/* 자료는 data/dash_data.js (갱신 bat 이 만듦) */document.write('<script src="data/dash_data.js?t='+Date.now()+'"><\/script><script src="data/impact.js?t='+Date.now()+'"><\/script><script src="data/soil.js?t='+Date.now()+'"><\/script>');</script>
+<script>/* 자료는 data/dash_data.js (갱신 bat 이 만듦) */document.write('<script src="data/rain.js?t='+Date.now()+'"><\/script><script src="data/dash_data.js?t='+Date.now()+'"><\/script><script src="data/impact.js?t='+Date.now()+'"><\/script><script src="data/soil.js?t='+Date.now()+'"><\/script>');</script>
 <script>
 (function(){
 var D = window.DASH.D;
@@ -1698,32 +1704,54 @@ function monState(r){ var ki=S.mon, mi=EM[ki], v=monAt(r,ki,mi), run=monRun(r,ki
     kvr('전이확률',r.hy?'농업 <b>'+(ta===null?'–':ta+'%')+'</b> · 수문 <b>'+(th===null?'–':th+'%')+'</b>':'–',r.hy?(trOn(r)?'60% 이상 · 전이 가능':'60% 미만'):'산출 대상 아님')+
     '</div>'+monAct(r,EM[0]);
 }
-function monT1(r){ var mi=Math.max(EM[0],0), v=r.v[0][mi], sv=v===null?-1:stg(v), ki=0, run=monRun(r,0);
-  var ent=-1; for(var i=mi;i>=0;i--){ var x=r.v[0][i]; if(x!==null&&stg(x)>=3) ent=i; else break; }
-  var p3=mi>=3?r.v[0][mi-3]:null, g=(v===null||p3===null)?null:v-p3, ta=r.hy?r.hy.ta[TL]:null, th=r.hy?r.hy.th[TL]:null;
-  var SCOL=['#e9e5df','var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+function monT1(r){ var ki=S.mon||0, X=IDX[ki], mi=Math.max(EM[ki],0), v=r.v[ki][mi], sv=v===null?-1:stg(v), run=monRun(r,ki);
+  var ent=-1; for(var i=mi;i>=0;i--){ var x=r.v[ki][i]; if(x!==null&&stg(x)>=3) ent=i; else break; }
+  var p3=mi>=3?r.v[ki][mi-3]:null, g=(v===null||p3===null)?null:v-p3, ta=r.hy?r.hy.ta[TL]:null, th=r.hy?r.hy.th[TL]:null;
   function kv(l,val){ return '<div class="t1kv"><span>'+l+'</span><b>'+val+'</b></div>'; }
-  var diag='<div class="t1d"><div class="t1big s'+Math.max(sv,0)+'">'+(sv<0?'<span class="bd stx">–</span>':'<span class="t1bd" style="background:'+['#dcebd3','var(--s1)','var(--s2)','var(--s3)','var(--s4)'][sv]+';color:'+(sv===0?'#4d6b40':sv===2?'#3a2a00':'#fff')+'">'+SN[sv]+'</span>')+'<div><b>'+fmt(v)+'</b><span>통합가뭄지수 · '+M[mi]+'</span></div></div>'+
+  var BG=['#dcebd3','var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+  var diag='<div class="t1d"><div class="t1big s'+Math.max(sv,0)+'">'+(sv<0?'<span class="bd stx">–</span>':'<span class="t1bd" style="background:'+BG[sv]+';color:'+(sv===0?'#4d6b40':sv===2?'#3a2a00':'#fff')+'">'+SN[sv]+'</span>')+
+    '<div><b>'+fmt(v)+'</b><span>'+X.n+' ('+X.s+') · '+M[mi]+'</span></div></div>'+
     kv('가뭄 지속',run?run+'개월째':'없음')+kv('경계 진입',ent>=0?M[ent]:'–')+
     kv('3개월 전 대비',g===null?'–':'<span class="'+(g<=-0.1?'r':g>=0.1?'g':'')+'">'+(g<=-0.1?'▼ 악화 ':g>=0.1?'▲ 호전 ':'비슷 ')+Math.abs(g).toFixed(2)+'</span>')+
-    kv('전이확률',r.hy?'수문 '+(th===null?'–':th+'%')+'·농업 '+(ta===null?'–':ta+'%'):'산출 대상 아님')+
+    (ki===0||ki===1?kv('전이확률',r.hy?'수문 '+(th===null?'–':th+'%')+'·농업 '+(ta===null?'–':ta+'%'):'산출 대상 아님'):kv('전월 대비',(function(){ var p=mi>0?r.v[ki][mi-1]:null; if(v===null||p===null) return '–'; var d=v-p; return '<span class="'+(d<=-0.1?'r':d>=0.1?'g':'')+'">'+(d<=-0.1?'▼ 악화 ':d>=0.1?'▲ 호전 ':'비슷 ')+Math.abs(d).toFixed(2)+'</span>'; })()))+
     '</div>';
-  var gg=IDX.map(function(x,k){ var m2=EM[k], a=m2<0?null:r.v[k][m2], b=m2>0?r.v[k][m2-1]:null, s2=a===null?-1:stg(a), d=(a===null||b===null)?null:a-b, pos=a===null?null:(Math.min(2,Math.max(-4,a))+4)/6*100;
-    return '<div class="t1g"><span class="n">'+x.b+'<small>'+x.s+'</small></span><span class="sc">'+(pos===null?'':'<i style="left:'+pos.toFixed(0)+'%"></i>')+'</span><b>'+(a===null?'–':(a>0?'+':'')+a.toFixed(2))+'</b>'+(s2<0?'<span class="bd stx">–</span>':badge(s2,SN[s2]))+'<span class="d'+(d!==null&&d<=-0.1?' r':'')+'">'+(d===null?'':Math.abs(d)<0.1?'비슷':(d<0?'▼ ':'▲ ')+Math.abs(d).toFixed(2))+'</span></div>'; }).join('');
-  var j=HIX[r.code], past='';
-  if(j!==undefined){ var tl=hlast(0), runs=[], st=-1, dry=0, tot=0, lo=null;
-    for(var t=0;t<=tl;t++){ var x2=hraw(0,t,j); if(x2!==null){ tot++; if(x2<=-1) dry++; } var on=x2!==null&&x2<=-1; if(on&&st<0) st=t; if(!on&&st>=0){ runs.push([t-st,st]); st=-1; } }
+  var hk=MK2HK[ki], j=HIX[r.code], past='';
+  function pt(c,b,u,sub){ return '<div class="t1p"><small>'+c+'</small><b>'+b+'<i>'+u+'</i></b><span>'+sub+'</span></div>'; }
+  if(ki===3) past='<div class="t1past one">'+pt('과거 이력','–','','밭(SSMI)은 1991년 이후 장기 이력이 없어 과거 비교를 하지 않습니다')+'</div>';
+  else if(j!==undefined){ var tl=hlast(hk), runs=[], st=-1, dry=0, tot=0, lo=null;
+    for(var t=0;t<=tl;t++){ var x2=hraw(hk,t,j); if(x2!==null){ tot++; if(x2<=-1) dry++; if(lo===null||x2<lo[0]) lo=[x2,t]; } var on=x2!==null&&x2<=-1; if(on&&st<0) st=t; if(!on&&st>=0){ runs.push([t-st,st]); st=-1; } }
     if(st>=0) runs.push([tl-st+1,st]);
-    [1,2,3].forEach(function(k){ for(var t=0;t<=hlast(k);t++){ var x3=hraw(k,t,j); if(x3!==null&&(lo===null||x3<lo[0])) lo=[x3,t,k]; } });
     runs.sort(function(a,b){ return b[0]-a[0]; }); var r1=runs[0], r2=runs[1];
-    function pt(c,b,u,sub){ return '<div class="t1p"><small>'+c+'</small><b>'+b+'<i>'+u+'</i></b><span>'+sub+'</span></div>'; }
-    past='<div class="t1past">'+pt('가장 오래 이어진 가뭄',r1?r1[0]:0,'개월',r1?HD[r1[1]]+'부터'+(r2?' · 그다음 '+r2[0]+'개월('+HD[r2[1]]+')':''):'기록 없음')+
+    past='<div class="t1past">'+pt('가장 오래 이어진 '+X.b+' 가뭄',r1?r1[0]:0,'개월',r1?HD[r1[1]]+'부터'+(r2?' · 그다음 '+r2[0]+'개월('+HD[r2[1]]+')':''):'기록 없음')+
       pt(HD[0].slice(0,4)+'년 이후 가뭄이었던 비율',tot?(dry/tot*100).toFixed(1):'–','%',tot+'개월 중 '+dry+'개월')+
-      pt('가장 낮았던 값',lo?lo[0].toFixed(1):'–','',lo?HKN[lo[2]].b+' · '+HD[lo[1]]:'')+'</div>'; }
-  return '<div class="t1"><div class="t1grid"><div class="t1c"><div class="t1rh"><h2>'+esc(label(r))+'</h2>'+(sv<0?'':badge(sv,SN[sv]))+(function(){ var pv=mi>0?r.v[0][mi-1]:null, ps=pv===null?-1:stg(pv); if(ps<0||sv<0) return ''; return '<span class="t1tr'+(sv>ps?' r':sv<ps?' g':'')+'">'+(sv>ps?'▼ 전월 대비 악화 · ':sv<ps?'▲ 전월 대비 호전 · ':'전월과 같음 · ')+SN[ps]+' → '+SN[sv]+'</span>'; })()+'</div>'+diag+'</div><div class="t1c"><div class="t1t">최근 12개월 <small>위에서 아래로 번지면 전이</small></div>'+monStrip(r,true).replace(/<div class="ct">.*?<\/div>/,'')+'</div></div>'+'<div class="t1rain t1c"><div class="t1msg2"><span class="k">지금 이 지역은</span>'+monMsg(r)+'</div><div class="t1rr"><div class="h">비가 얼마나 와야 풀리나 <em>준비 중</em></div>'+
-      '<div class="g"><div><small>정상 회복에 필요한 비</small><b>–<i>mm</i></b></div><div><small>평년 한 달치 대비</small><b>–<i>배</i></b></div><div><small>그런 비가 올 확률</small><b>–</b></div></div>'+
-      '<p>매달 강수량 자료를 연결하면 다음 달 필요 강수량과 확률이 나옵니다.</p></div></div>'+past+'</div>';
+      pt('가장 낮았던 '+X.b+' 값',lo?lo[0].toFixed(1):'–','',lo?HD[lo[1]]:'')+'</div>'; }
+  var trend=(function(){ var pv=mi>0?r.v[ki][mi-1]:null, ps=pv===null?-1:stg(pv); if(ps<0||sv<0) return ''; return '<span class="t1tr'+(sv>ps?' r':sv<ps?' g':'')+'">'+(sv>ps?'▼ 전월 대비 악화 · ':sv<ps?'▲ 전월 대비 호전 · ':'전월과 같음 · ')+SN[ps]+' → '+SN[sv]+'</span>'; })();
+  var strip=monStrip(r,true).replace(/<div class="ct">.*?<\/div>/,'');
+  var low=(ki===0||ki===1)?rainBox(r):evBox(r,ki);
+  return '<div class="t1"><div class="t1grid"><div class="t1c"><div class="t1rh"><h2>'+esc(label(r))+'</h2>'+(sv<0?'':badge(sv,SN[sv]))+'<span class="t1tab">'+X.b+'</span>'+trend+'</div>'+diag+'</div>'+
+    '<div class="t1c"><div class="t1t">최근 12개월 <small>'+(ki===0?'위에서 아래로 번지면 전이':X.b+' 줄 강조')+'</small></div>'+strip+'</div></div>'+
+    '<div class="t1rain t1c"><div class="t1msg2"><span class="k">지금 이 지역은</span>'+monMsg(r)+'</div>'+low+'</div>'+past+'</div>';
 }
+function rainBox(r){ var RA=window.RAIN, q=RA&&RA.r[r.code], tm=RA?(+RA.tgt.slice(5))+'월':'';
+  function times(p){ if(p===null||p===undefined) return '–'; if(p>=95) return '거의 매년'; if(p>=25) return '10번 중 '+Math.round(p/10)+'번'; if(p<=0) return '기록에 없음'; return '약 '+Math.round(100/p)+'년에 한 번'; }
+  var head='<div class="h">비가 얼마나 와야 풀리나 <small>'+(RA?RA.asof+' 강수량 기준 · '+tm+' 전망':'')+'</small></div>';
+  if(!q) return '<div class="t1rr">'+head+'<p>이 시군구는 강수량 자료가 없습니다.</p></div>';
+  var ok=q[0]>-1, need=q[1];
+  return '<div class="t1rr">'+head+'<div class="g"><div><small>'+tm+'에 '+(ok?'정상을 지키려면':'정상으로 돌아오려면')+'</small><b>'+(need<=0?'0':need.toLocaleString())+'<i>mm</i></b></div><div><small>'+tm+' 평년 '+q[2]+'mm 대비</small><b>'+(need<=0?'–':q[3])+'<i>'+(need<=0?'':'배')+'</i></b></div><div><small>그만큼 비가 온 해</small><b class="t">'+times(q[4])+'</b></div></div>'+
+    '<p>최근 6개월 강수 SPI6 '+q[0].toFixed(2)+' · '+tm+'에 '+(need<=0?'비가 적게 와도 정상 유지':need+'mm 이상 오면 SPI6 −1 이상(정상)')+' · 1991~2025년 '+tm+' 강수량과 비교</p></div>'; }
+function evBox(r,ki){ var rows='', title='', note='';
+  function bar(n,p,sub){ return '<div class="wm2"><span>'+esc(n)+(sub?' <em>'+sub+'</em>':'')+'</span><span class="b"><i style="width:'+Math.min(100,p)+'%"></i></span><b>'+Math.round(p)+'%</b></div>'; }
+  if(ki===2||ki===4){ var want=ki===2?1:0, ws=(r.ws||[]).filter(function(x){ return x[1]!==null&&x[1]>0&&(ki===4||x[3]===1); }).sort(function(a,b){ return a[1]-b[1]; });
+    title=ki===2?'근거 · 농업용 저수지 저수율':'근거 · 수원(댐·저수지) 저수율';
+    if(ki===4){ var dm=ws.filter(function(x){ return x[3]===0; }); ws=dm.length?dm.concat(ws.filter(function(x){ return x[3]===1; })):ws; }
+    var avg=ws.length?Math.round(ws.reduce(function(s,x){ return s+x[1]; },0)/ws.length):null;
+    rows=ws.slice(0,3).map(function(x){ return bar(x[0],x[1],x[3]===0?'댐':''); }).join('');
+    note=ws.length?'평균 '+avg+'% · 낮은 순 '+Math.min(3,ws.length)+'곳 / 전체 '+ws.length+'곳':'저수율 자료 없음'; }
+  else if(ki===3){ var SOx=window.SOIL, st=SOx?SOx.st.filter(function(s){ return s[1]===r.code; }):[];
+    title='근거 · 실측 토양수분'; var lm=SOx?SOx.months[SOx.months.length-1]:'';
+    rows=st.slice(0,3).map(function(s){ var a=(SOx.m[s[0]]||'').split(','), k=a.length-1; while(k>=0&&a[k]==='') k--; var addr=(s[6]||'').split(' ').slice(2,3).join(''); return '<div class="wm2"><span>'+esc(addr||s[0])+'</span><span class="b"></span><b>'+(k>=0?(a[k]/10).toFixed(1)+'%':'–')+'</b></div>'; }).join('');
+    note=st.length?'관측소 '+st.length+'곳 · 최근 자료 '+lm+' · 월평균 토양수분(체적 %)':'이 시군구에는 토양수분 관측소가 없습니다'; }
+  return '<div class="t1rr"><div class="h">'+title+'</div>'+rows+'<p>'+note+'</p></div>'; }
 function monMsg(r){ var a=cur(r,1), b=cur(r,2), c=cur(r,3), h=cur(r,4), sa=a===null?-1:stg(a), sb=b===null?-1:stg(b), sc=c===null?-1:stg(c), sAg=Math.max(sb,sc), sh=h===null?-1:stg(h), agN=sb>=sc?'논':'밭';
   if(sa<=0 && (sAg>=1||sh>=1)) return '기상가뭄은 <b>아닙니다</b>. 다만 '+(sAg>=sh?'<b>'+agN+' 가뭄('+SN[sAg]+')</b>':'<b>수문 가뭄('+SN[sh]+')</b>')+'이 남아 있어, 비가 와도 <b>땅과 저수지가 회복되는 데는 더 걸립니다.</b>';
   if(sa>=1 && sAg<=0 && sh<=0) return '<b>기상가뭄('+SN[sa]+')</b>이 시작됐습니다. 비가 계속 적으면 <b>농업·수문 가뭄으로 번질 수 있습니다.</b>';
