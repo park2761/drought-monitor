@@ -313,7 +313,7 @@
       a[5].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></section>' +
       '<section class="cc apr"><div class="subhead">요청 예시</div><label>method</label><div class="apv">GET</div><label>path</label><div class="apv">/api/v1/' + a[2] + (qs ? '?' + esc(decodeURIComponent(qs)) : '') + '</div>' +
       '<label>curl</label><pre class="apc">curl \\\n  "' + esc(url) + '"</pre><div class="apb"><button type="button" data-copy="' + esc('curl "' + url + '"') + '">curl 복사</button><a href="' + esc(url) + '" target="_blank" rel="noopener">결과 보기 ›</a></div>' +
-      '<div class="subhead" style="margin-top:16px">인증 상태</div><div class="apv">인증키 없이 공개 조회</div><a class="lk2" href="https://infradna.io.kr/?view=api" target="_blank" rel="noopener">플랫폼 API 센터 바로가기 ›</a></section></div>';
+      '<div class="subhead" style="margin-top:16px">인증 상태</div><div class="apv">인증키 없이 공개 조회</div></section></div>';
   }
   function renderD() {
     var T = [['sum', '종합 현황', '정형 데이터', '가뭄 영향 지표와 리포트 한눈에'], ['idx', '예측·지수', '정형 데이터', '농산물·발전량 예측, 산불·물가 지수'], ['rep', '가뭄영향 리포트', '비정형 데이터', '뉴스 기사로 본 월별 가뭄 영향'], ['docs', '가뭄 자료실', '비정형 데이터', '보고서·정책·연구 자료'], ['api', 'Open API', 'API', '']];
