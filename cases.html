@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과거 가뭄 사례 — 재난안전 공동연구 기술개발</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="common.css?v=1931">
+<link rel="stylesheet" href="home.css?v=1930">
+<link rel="stylesheet" href="sub.css?v=2050">
+<style>
+/* 과거 가뭄 사례 — 자료는 data/dash_data.js (가뭄 정보 서비스와 같은 파일, 서버 없이 동작) */
+body.cs{background:#F4F5F6;
+  --s0:#8fbf7a;--s1:#4a78c2;--s2:#e3b93b;--s3:#e5832f;--s4:#c8352b;--nd:#ebe7e2;
+  --ink:#1f1a15;--muted:#6b6259;--line:#ebe5de;--soft:#f6f1ea;--accent:#7a5534;--head:#3a2818}
+body.cs .pv-orgs{margin-top:0}
+body.cs main.cs-main{width:100%;box-sizing:border-box;padding-top:26px!important;padding-bottom:40px!important;padding-left:23px!important;padding-right:23px!important;display:flex;flex-direction:column;gap:10px;font-family:'Pretendard Variable',Pretendard,sans-serif;color:var(--ink)}
+.cc{background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(60,40,20,.06);padding:10px 14px 12px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column}
+.ct{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:24px}
+.ct h2{margin:0;font-size:14px;font-weight:800;color:var(--head);display:flex;align-items:center;gap:7px}
+.ct small{font-size:11.5px;color:var(--muted)}
+.ct .r{margin-left:auto}
+.ic{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 타임라인 */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:end}
+.tlw{display:flex;align-items:flex-start;gap:8px}
+.tln{flex:none;width:28px;height:28px;margin-top:8px;border:1px solid var(--line);border-radius:50%;background:#fff;font:inherit;font-size:15px;line-height:1;color:var(--head);cursor:pointer;padding:0}
+.tln:disabled{opacity:.3;cursor:default}
+.tl{flex:1;position:relative;display:grid;grid-template-columns:repeat(20,minmax(0,1fr))}
+.tl::before{content:"";position:absolute;left:2.5%;right:2.5%;top:21px;height:2px;background:#ddd5cc}
+.tl button{position:relative;border:0;background:none;padding:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.tl button i{display:block;border-radius:50%;background:#cfc9c3;width:10px;height:10px;margin:11px 0}
+.tl button.l1 i{width:15px;height:15px;margin:8.5px 0;background:#e9c99c}
+.tl button.l2 i{width:21px;height:21px;margin:5.5px 0;background:#ddb382}
+.tl button.l3 i{width:27px;height:27px;margin:2.5px 0;background:#8c5a36}
+.tl button span{font-size:12.5px;color:var(--muted)}
+.tl button.l2 span,.tl button.l3 span{font-weight:800;color:var(--ink)}
+.tl button:hover i{box-shadow:0 0 0 3px rgba(122,85,52,.2)}
+.tl button.on i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--head)}
+.tl button.on span{color:var(--head);font-weight:800}
+.mons{display:block}
+.mons .mc{border-radius:7px;height:44px;font-size:12.5px;font-weight:700;color:var(--head);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.mons .mc small{font-size:10.5px;font-weight:600;opacity:.8}
+.mons .mc.off{background:#f2efeb;color:#c4bab0}
+.mons.multi{gap:1.5px}.mons.multi .mc{border-radius:3px;position:relative}.mons.multi .mc.y1{margin-left:4px}
+.mons.multi .mc em{position:absolute;left:2px;top:-16px;font-style:normal;font-size:11px;font-weight:800;color:var(--head)}
+.mons.multi{margin-top:14px}
+.tl button.rm i,.tl button.rs i,.tl button.re i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--head)}
+.tl button.rs::before,.tl button.rm::before,.tl button.re::before{content:'';position:absolute;top:22px;height:6px;background:rgba(122,85,52,.28);z-index:0}
+.tl button i{position:relative;z-index:1}
+.tl button.rs::before{left:50%;right:0}.tl button.rm::before{left:0;right:0}.tl button.re::before{left:0;right:50%}
+.span-b{display:block;margin-top:5px;border:1px solid var(--head);background:#fff;color:var(--head);border-radius:999px;font:inherit;font-size:11.5px;font-weight:800;padding:2px 10px;cursor:pointer}
+.span-b:hover{background:var(--head);color:#fff}
+.mhead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.mhead b{font-size:20px;color:var(--head);font-weight:800}
+
+/* 2·3단 */
+.row2{display:grid;grid-template-columns:minmax(0,50fr) minmax(0,30fr) minmax(0,20fr);grid-template-rows:390px 270px;gap:10px}
+.row2 .ga-m{grid-row:1/3}
+.row2 .ga-i{grid-column:2/4}
+.mbody{flex:1;min-height:0;display:grid;grid-template-columns:390px minmax(0,1fr);gap:14px}
+.mleft{display:flex;flex-direction:column;min-height:0}
+.sdl{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);padding-left:14px}
+.sdl-h{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:800;color:var(--head);margin-bottom:6px;min-height:22px}
+.sdl-h small{font-weight:600;color:var(--muted);margin-left:auto;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.sdl-h button{border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:11.5px;font-weight:700;color:var(--head);padding:1px 9px;cursor:pointer}
+.sdl-b{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding-right:2px}
+.sdl-b button{display:grid;grid-template-columns:44px minmax(0,1fr) 46px;align-items:center;gap:8px;border:0;background:none;border-radius:6px;padding:3.5px 4px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;text-align:left}
+.sdl-b.sg button{grid-template-columns:64px minmax(0,1fr) 40px}
+.sdl-b button:hover{background:var(--soft)}
+.sdl-b button.on{background:#efe6da}
+.sdl-b button b{font-weight:800;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdl-b button em{font-style:normal;font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.sbar{display:flex;height:9px;border-radius:2px;overflow:hidden;background:#f2efeb}
+.sbar i{display:block;height:100%}
+.vbar{position:relative;height:9px;background:#f2efeb;border-radius:2px}
+.vbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.row2>.cc{min-height:0}
+.row3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.row5>.cc{min-height:0}
+.row3>.cc{height:330px}
+.row4>.cc{min-height:120px}
+.row4 .wmaps{height:240px;flex:none}
+.row4 .wnone{height:100%}
+
+/* 지도 */
+.mapbox{flex:1;min-height:0;position:relative}
+.mapbox svg{width:100%;height:100%;display:block}
+svg path.rg{stroke:#fff;stroke-width:.6;cursor:pointer}
+svg path.rg:hover{stroke:var(--head);stroke-width:1.6}
+svg path.rg.sel{stroke:var(--head);stroke-width:2.4}
+svg path.rg.dim{opacity:.22}
+svg rect.inset{fill:#faf8f5;stroke:#e2dbd2;stroke-width:1}
+svg text.it{font-size:12px;fill:var(--muted)}
+.f0{fill:var(--s0)}.f1{fill:var(--s1)}.f2{fill:var(--s2)}.f3{fill:var(--s3)}.f4{fill:var(--s4)}.fx{fill:var(--nd)}
+.lg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:8px}
+.lg span{font-size:11px;font-weight:700;border-radius:5px;text-align:center;padding:2px 0;white-space:nowrap}
+.b0{background:var(--s0);color:#1f3a14}.b1{background:var(--s1);color:#fff}.b2{background:var(--s2);color:#3a2e00}.b3{background:var(--s3);color:#2b1600}.b4{background:var(--s4);color:#fff}.bx{background:var(--nd);color:var(--muted)}
+.tip{position:fixed;z-index:20;background:var(--head);color:#fff;font-size:12px;padding:4px 9px;border-radius:6px;pointer-events:none;white-space:nowrap}
+
+/* 사례 개요 */
+.case-t{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap;background:var(--accent);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px;margin-bottom:12px;align-self:flex-start;overflow:hidden}
+.case-t #cYear{min-width:84px;font-size:13px}
+.case-t #sdSel{width:72px;flex:none}
+.case-t #sgSel{width:108px;flex:none}
+.case-t #sgSel:disabled{opacity:.45;cursor:default}
+.case-t select{max-width:none;min-width:0;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;color:#fff;font:inherit;font-size:14px;font-weight:800;padding:3px 26px 3px 12px;cursor:pointer}
+.case-t select option{color:var(--ink);font-weight:500}
+.case-t select:hover{background-color:rgba(255,255,255,.28)}
+.kv{display:block!important;margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px}
+.kv>div{display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid var(--line)}
+.kv>div:first-child{border-top:0}
+.kv dt{background:var(--soft);padding:9px 10px;font-weight:700;color:var(--head);display:flex;align-items:flex-start;gap:6px}
+.kv dt svg{width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px}
+.kv dd{margin:0;padding:9px 12px;line-height:1.55}
+.kv ul{margin:0;padding-left:15px}
+.kv b{color:var(--head)}
+
+/* 탭 · 차트 */
+.tabs{display:flex;background:var(--soft);border-radius:9px;padding:3px;gap:2px;margin-bottom:8px}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;padding:5px 6px;border-radius:7px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--accent);color:#fff;font-weight:700}
+.chart{flex:1;min-height:0;position:relative}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.chart .ax{font-size:11px;fill:var(--muted)}
+.chart .gl{stroke:#efe9e2}
+.leg2{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.leg2 i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:3px;margin-right:5px}
+
+/* 주요 영향 */
+.imp{display:flex!important;flex-direction:column;gap:10px;flex:1;margin:0}
+.imp>div{display:grid;grid-template-columns:96px minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:1}
+.imp dt{background:var(--soft);display:flex;align-items:center;gap:7px;padding:0 12px;font-weight:800;color:var(--head);font-size:13px}
+.imp dt svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.imp dd{margin:0;padding:8px 12px;font-size:12.5px;line-height:1.5;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.imp dd .bd{align-self:flex-start}
+.bd{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px}
+.na{color:#a89a8c}
+
+/* 상세정보 */
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{background:var(--soft);color:var(--head);font-weight:800;padding:9px 8px;text-align:center;font-size:12.5px}
+table.dt td{padding:10px 8px;border-top:1px solid var(--line);text-align:center}
+table.dt td.l{text-align:left}
+table.dt td.k{font-weight:800;color:var(--head);text-align:left;white-space:nowrap}
+table.dt td.k svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
+
+/* 예·경보 지도 */
+.wmaps{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;min-height:0}
+.wm{display:flex;flex-direction:column;min-height:0}
+.wm h3{margin:0 0 4px;font-size:14px;font-weight:800;color:var(--head);display:flex;align-items:baseline;gap:6px}
+.wm h3 small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.wm .mapbox svg path.rg{stroke-width:.4}
+.wnone{flex:1;display:flex;align-items:center;justify-content:center;color:#a89a8c;font-size:13px;border:1.5px dashed #e2dbd2;border-radius:10px}
+.note{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.pbtn{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:12px;font-weight:700;color:var(--head);padding:3px 11px;cursor:pointer}
+.pbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbtn:hover{background:var(--soft)}
+.ptitle{display:none}
+/* ── 인쇄 (A4 가로 한 장) ── */
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  html{scrollbar-gutter:auto}
+  body.cs{background:#fff!important;zoom:.78;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.cs #top,body.cs .sub-hero,body.cs .pv-orgs,body.cs footer,.tln,.pbtn,.span-b,#sdlBack{display:none!important}
+  body.cs main.cs-main{max-width:none!important;padding:0!important;gap:8px}
+  .ptitle{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--head);padding:0 2px 6px;margin-bottom:2px}
+  .ptitle b{font-size:20px;font-weight:800;color:var(--head)}
+  .ptitle span{font-size:13px;color:var(--muted)}
+  .ptitle em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted)}
+  .cc{box-shadow:none!important;border:1px solid #e3dcd3;break-inside:avoid}
+  .sdl-b{overflow:visible}
+  .row5{break-before:page}
+  .qm{display:none}
+  .pick small.r{display:none}
+  .case-t select{background-image:none!important;padding-right:12px!important}
+}
+.row6>.cc{min-height:0}
+.qm{position:relative;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e9dfd3;color:var(--head);font-size:11px;font-weight:800;margin-left:6px;cursor:help;vertical-align:1px}
+.qm .qt{display:none;position:absolute;left:0;top:22px;z-index:20;width:420px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(60,40,20,.16);padding:10px 12px;font-size:12px;font-weight:500;line-height:1.6;color:var(--ink);text-align:left}
+.qm .qt b{color:var(--head);margin-right:4px}
+.qtb{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px;font-size:11px;text-align:center}
+.qtb th,.qtb td{border:1px solid #e6dfd6;padding:3px 2px;font-weight:700}
+.qtb th{background:#f6f1ea;color:var(--head)}.qtb tr>th:first-child{width:30%}
+.qtb .p1{background:#9ccbea}.qtb .p2{background:#4a78c2;color:#fff}.qtb .p3{background:#e3b93b}.qtb .p4{background:#e5832f;color:#fff}.qtb .p5{background:#c8352b;color:#fff}.qtb .pm{background:#7b5ea7;color:#fff}
+.qm:hover .qt,.qm:focus .qt{display:block}
+.sg{display:grid;align-items:center;column-gap:3px;row-gap:4px;font-size:12px}
+.sg .lb{font-weight:800;color:var(--head);white-space:nowrap;padding-right:8px;font-size:12px}
+.sg .lb small{display:block;font-weight:600;color:var(--muted);font-size:10.5px}
+.sg .c{height:30px;border-radius:3px}
+.sg .c.na{background:#f2efeb}
+.sg .mh{font-size:10.5px;color:var(--muted);text-align:center;font-weight:700}
+.sg .nb{height:100px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sg .nb i{display:block;width:62%;background:#b9875e;border-radius:2px 2px 0 0;min-height:1px}
+.sg .nb em{font-style:normal;font-size:10px;color:var(--muted);font-weight:700;line-height:1.3}
+.soc-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.soc-lg b{color:var(--head);margin-right:2px}
+.soc-lg span{display:inline-flex;align-items:center;gap:4px}
+.soc-lg i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.sg.all{row-gap:2px}.sg.all .c{height:14px;border-radius:2px}.sg.all .lb{font-size:11.5px}
+#soc{height:350px;display:flex;flex-direction:column;justify-content:center}
+.soc-na{padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
+.emo-h{display:flex;align-items:center;gap:6px;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--head)}
+.emo-h small{font-size:11.5px;color:var(--muted);margin-left:4px}
+.emo-tip{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted)}
+.emo{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.35fr);gap:16px;height:300px}
+.emo-map{display:flex;flex-direction:column;min-height:0}
+.emo-map>svg{flex:1;min-height:0;width:100%}
+.emo-map .eg path{stroke:#fff;stroke-width:.6}
+.emo-map .eg.on path{stroke:var(--head);stroke-width:1.6}
+.emo-map .eg{cursor:pointer}
+.emo-lg{display:flex;gap:10px;justify-content:center;font-size:11px;color:var(--muted);margin-top:4px}
+.emo-lg span{display:inline-flex;align-items:center;gap:3px}.emo-lg svg{width:15px;height:15px}
+.emo-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;padding-top:4px}
+.emo-top h4{margin:0 0 8px;font-size:12.5px;font-weight:800}
+.emo-top .ng h4{color:#c8352b}.emo-top .ps h4{color:#3d68b3}
+.emo-top .it{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;align-items:center;gap:6px;margin-bottom:9px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.emo-top .it svg{width:26px;height:26px}
+.emo-top .it em{font-style:normal;text-align:right;font-weight:800;color:var(--head)}
+.emo-top .it .bar{grid-column:2/4;height:5px;background:#f2efeb;border-radius:3px;margin-top:-5px}
+.emo-top .it .bar i{display:block;height:100%;border-radius:3px}
+.emo-top .cnt{grid-column:1/-1;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.emo-top .none{font-size:12px;color:var(--muted)}
+.emo-ts{display:flex;flex-direction:column;min-height:0}
+.emo-tsh{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:4px;flex-wrap:wrap}
+.emo-tsh span{display:inline-flex;align-items:center;gap:4px}.emo-tsh i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.emo-ts>svg{flex:1;min-height:0;width:100%}
+.sg [data-m]{cursor:pointer}
+.sg .c.msel,.sg .mh.msel{box-shadow:0 0 0 2px var(--head)}
+.sg .mh.msel{border-radius:3px;color:var(--head)}
+.qt,.qm .qt{word-break:keep-all;overflow-wrap:break-word}
+.qt .li{display:block;padding-left:.85em;text-indent:-.85em}.qt .li::before{content:"·";display:inline-block;width:.85em;text-indent:0}
+.row6{margin-top:12px}.row6[hidden]{display:none}
+.rsp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
+.rtl{position:relative;padding-left:22px}.rtl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:#e3d9cc}
+.rev{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;font-size:12.5px;line-height:1.6;margin-bottom:9px;word-break:keep-all}
+.rev::before{content:'';position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--c)}
+.rev b{color:var(--head)}.rev .k{font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;margin-right:6px;color:var(--head)}
+.rmsg{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:12.5px;word-break:keep-all}.rmsg>span{font-size:11px;font-weight:700;color:var(--muted)}.rmsg h4{margin:4px 0 6px;font-size:14px;color:var(--head)}.rmsg ul{margin:0;padding-left:16px;line-height:1.75}
+@media (max-width:900px){.rsp{grid-template-columns:minmax(0,1fr)}}
+.stp{display:grid;gap:3px;align-items:center;font-size:11.5px}
+.stp .rl{font-weight:800;color:var(--head);line-height:1.15}.stp .rl small{display:block;font-weight:500;color:var(--muted);font-size:10.5px}
+.stp .c{height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;background:#eee8e1}
+.stp .c.b0{background:#eee8e1;color:#9a8f84}.stp .c.b1{background:var(--s1)}.stp .c.b2{background:var(--s2);color:#3a2e00}.stp .c.b3{background:var(--s3)}.stp .c.b4{background:var(--s4)}.stp .c.bp{background:#9ccbea;color:#1f3a5a}.stp .c.bm{background:#7a5fa8}
+.stp .c.ev{background:#7a5534}.stp .c.na{background:repeating-linear-gradient(45deg,#f3efe9 0 4px,#ebe5dd 4px 8px)}
+.stp .hh{font-size:10px;color:var(--muted);text-align:center;white-space:nowrap}
+.stp .sep{grid-column:1/-1;height:2px;margin:3px 0}
+.stp .gl{grid-column:1/-1;font-size:11px;font-weight:800;margin-top:2px}
+.slg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.slg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.stp [data-sm]{cursor:pointer}.stp .c.msel{outline:2px solid #3a2818;outline-offset:-1px}
+.dmt{width:100%;border-collapse:collapse;font-size:12.5px}.dmt th{color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid #eee7de;text-align:right;white-space:nowrap}.dmt th:first-child,.dmt td:first-child{text-align:left}
+.dmt td{padding:7px 8px;border-bottom:1px solid #f3efea;text-align:right;font-variant-numeric:tabular-nums}.dmt td b{color:var(--head)}.dmt td.z{color:#c4bab0}.dmt tr.hi td{background:#fdf1ee}
+.dm-na{background:var(--soft);border-radius:10px;padding:14px;color:var(--muted);font-size:13px;text-align:center}.dm-note{font-size:11px;color:var(--muted);margin-top:6px}
+.dml2{margin-top:14px;max-height:360px;overflow:auto;border-top:1px solid #eee7de}.dml2 .dmh{font-size:12.5px;font-weight:800;color:var(--head);padding:8px 0 4px}.dml2 .dmh small{font-weight:500;color:var(--muted);margin-left:6px}
+.dml2 .dmt td,.dml2 .dmt th{text-align:left;font-size:12px}.dml2 .dmt td:last-child,.dml2 .dmt th:last-child{text-align:right;white-space:nowrap}.dml2 .dmt td:nth-child(3){white-space:nowrap}
+#dmgB [data-dm]{cursor:pointer}#dmgB .c.msel{outline:2px solid #3a2818;outline-offset:-1px}.dmall{margin-left:8px;border:1px solid #d9cfc4;background:#fff;border-radius:999px;padding:1px 10px;font:inherit;font-size:11px;cursor:pointer;color:var(--head)}
+.rmsg .rkey{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff;border-left:4px solid #c8352b;font-size:13.5px;font-weight:800;color:#a3281e}
+.stp-na{padding:26px 10px;text-align:center;color:var(--muted);font-size:13px;background:#f7f3ee;border-radius:10px}
+</style>
+</head>
+<body class="home2 sub cs">
+<header id="top" class="top"></header>
+<section class="sub-hero">
+  <div class="wrap">
+    <p class="crumb">홈 <span aria-hidden="true">›</span> 과거 가뭄 사례</p>
+    <h1>과거 가뭄 사례</h1>
+    <p class="sub-lead">실측기반 가뭄영향평가 및 대응기술 개발</p>
+  </div>
+</section>
+
+<main class="wrap cs-main">
+  <div class="ptitle" id="ptitle"></div>
+  <section class="cc">
+    <div class="pick">
+      <div>
+        <div class="ct"><h2>연도별 가뭄 타임라인</h2><small class="r">점이 클수록 가뭄 시군구가 많았던 해 · Shift+클릭: 여러 해</small></div>
+        <div class="tlw"><button type="button" class="tln" id="tlPrev" aria-label="이전">‹</button><div class="tl" id="years"></div><button type="button" class="tln" id="tlNext" aria-label="다음">›</button></div>
+      </div>
+      <div>
+        <div class="mhead"><b id="yLab"></b><span id="mSub">월별 가뭄 시군구 비율 (통합 관심 이상)</span><button type="button" class="pbtn" onclick="window.print()" title="이 화면을 A4 가로로 인쇄"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>인쇄</button></div>
+        <div class="mons" id="mons"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="row2">
+    <section class="cc ga-m">
+      <div class="ct"><h2>가뭄 현황</h2><small id="mapS"></small></div>
+      <div class="mbody">
+        <div class="mleft"><div class="mapbox" id="mapbox"><svg id="map"></svg></div><div class="lg" id="lg"></div></div>
+        <div class="sdl"><div class="sdl-h" id="sdlH"></div><div class="sdl-b" id="sdl"></div></div>
+      </div>
+    </section>
+    <section class="cc">
+      <div class="ct"><h2>사례 개요</h2></div>
+      <div class="case-t"><span id="cYear"></span><select id="sdSel" aria-label="시도"></select><select id="sgSel" aria-label="시군구"></select></div>
+      <dl class="kv" id="kv"></dl>
+    </section>
+    <section class="cc">
+      <div class="ct"><h2>주요 영향</h2><small id="impS"></small></div>
+      <dl class="imp" id="imp"></dl>
+    </section>
+    <section class="cc ga-i">
+      <div class="ct"><h2>가뭄지수 비교</h2><small id="cmpS"></small></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="chart" id="cmp"></div>
+    </section>
+  </div>
+
+
+  <div class="row6">
+    <section class="cc">
+      <div class="ct"><h2>우리 지표와 실제 상황</h2><small id="stripS"></small></div>
+      <div id="strip"></div>
+    </section>
+  </div>
+  <div class="row6">
+    <section class="cc">
+      <div class="ct"><h2>가뭄 피해 기록</h2><small id="dmgS"></small></div>
+      <div id="dmgB"></div>
+    </section>
+  </div>
+  <div class="row6">
+    <section class="cc">
+      <div class="ct" style="display:none"><h2>사회 가뭄 <span class="qm" tabindex="0">?<span class="qt">· <b>체감가뭄지수(PDI)</b> 언론을 거쳐 대중이 느끼는 가뭄 정도, 시도별·월별 통합가뭄지수(IDI)와 언론가뭄노출단계로 결정<br>· <b>언론가뭄노출단계</b> 가뭄 기사 제목·본문의 가뭄 키워드와 위험 신호 조합으로 기사별 Level 1~4 산정, 시도·월 평균을 대표값으로 관심~심각 표시<br>· <b>저인지 위기</b> 가뭄이 심하나 언론·대중 인지 부족 상태<table class="qtb"><tr><th>IDI \ 언론</th><th>Lv1</th><th>Lv2</th><th>Lv3</th><th>Lv4</th></tr>
+<tr><th>비가뭄 (&gt; -1.0)</th><td>정상</td><td>정상</td><td class="p1">선제적 경계</td><td class="p1">선제적 경계</td></tr>
+<tr><th>가뭄 (-2.0~-1.0)</th><td class="p2">관심</td><td class="p3">주의</td><td class="p4">경계</td><td class="p5">심각</td></tr>
+<tr><th>심각한 가뭄 (≤ -2.0)</th><td class="pm">저인지 위기</td><td class="p4">경계</td><td class="p5">심각</td><td class="p5">심각</td></tr></table></span></span></h2><small id="socS"></small></div>
+      <div id="soc" style="display:none"></div>
+      <div class="soc-lg" id="socL" style="display:none"></div>
+      <div class="emo-h"><b>'가뭄' 언론 감정</b><span class="qm" tabindex="0">?<span class="qt">· <b>언론 감정 분석</b> 가뭄 기사를 KOTE(한국어 감정 분류) AI 모델로 분석, 긍정·부정 및 세부 감정(긍정 14·부정 25가지) 분류<br>· <b>우세 감정</b> 해당 월 긍정·부정 기사 중 많은 쪽 (같거나 기사 없으면 중립)<br>· <b>Top 3</b> 해당 월 기사에 가장 많이 나타난 세부 감정과 비율</span></span><small id="emoS"></small><em class="emo-tip">위 '우리 지표와 실제 상황'에서 달을 누르면 바뀝니다</em></div>
+      <div class="emo">
+        <div class="emo-map"><svg id="emoMap"></svg><div class="emo-lg"><span><svg viewBox="-12 -12 24 24"></svg>긍정 우세</span><span><svg viewBox="-12 -12 24 24"></svg>부정 우세</span><span><svg viewBox="-12 -12 24 24"></svg>중립</span></div></div>
+        <div class="emo-top" id="emoTop"></div>
+        <div class="emo-ts"><div class="emo-tsh" id="emoTsH"></div><svg id="emoTs"></svg></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="row5">
+    <section class="cc">
+      <div class="ct"><h2>상세정보</h2><small id="dtS"></small></div>
+      <table class="dt" id="dt"></table>
+      <p class="note" id="dtN"></p>
+    </section>
+  </div>
+
+  <div class="row4">
+    <section class="cc">
+      <div class="ct"><h2>가뭄 예·경보</h2><small id="wS"></small></div>
+      <div class="wmaps" id="wmaps"></div>
+    </section>
+  </div>
+  <div class="row6" id="respRow" hidden>
+    <section class="cc">
+      <div class="ct"><h2>광주·전남 2022~2023 대응 방안</h2><small>출처 : 현장 담당자·전문가 조사, 관계부처 회의자료</small></div>
+      <div class="rsp">
+        <div class="rtl">
+          <div class="rev" style="--c:var(--s2)"><b>2022년 6~7월</b><div><span class="k" style="background:#fdf3d6">징후</span>6개월 강수 부족으로 기상가뭄 예·경보 발령 — 전문가 8명 모두 이때(7월 이전)를 첫 징후로 봄</div></div>
+          <div class="rev" style="--c:var(--s3)"><b>2022년 7~10월</b><div><span class="k" style="background:#fde7d6">대응</span>평림댐·수양제 용수 공급 조정 + 절수 캠페인</div></div>
+          <div class="rev" style="--c:#9ccbea"><b>2022년 10월 초</b><div><span class="k" style="background:#e3f0fa">인식</span>현장 담당자 69명이 징후를 알아챈 대표 시점 — 전문가보다 약 3개월 늦음</div></div>
+          <div class="rev" style="--c:var(--s4)"><b>2022년 11월</b><div><span class="k" style="background:#f8dcd8">피해</span>전문가 8명 중 5명이 주민 생활·생업 피해 발생 시점으로 판단</div></div>
+          <div class="rev" style="--c:var(--s4)"><b>2023년 1~3월</b><div><span class="k" style="background:#fde7d6">응급조치</span>광주 영산강 취수→용연정수장 · 완도 도서 철부선·급수차 운반급수 · 여수·광양 산단 공장 정비 일정 조정</div></div>
+        </div>
+        <div class="rmsg"><h4 style="margin-top:0">위험을 늦게 알면 대응도 늦다</h4><ul><li>담당자는 전문가보다 징후를 약 3개월 늦게 인식</li><li>담당자 44%가 '상황판단·대응단계 설정' 지침 보완 요구</li></ul><div class="rkey">→ 위험인식 평가 + 단계 판단 도구 + 가이드라인이 필요</div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="pv-orgs ab-orgs"><div class="wrap"><span>참여기관</span><b>중부대</b><b>건국대</b><b>경상대</b><b>우한대</b><b>한양대</b><b>세종대</b><b>POSTECH</b><b>국토연</b><b>HQ테크</b><b>인프라재난관리진흥원</b><b>베이지안웍스</b></div></section>
+<div class="tip" id="tip" hidden></div>
+<script src="data/stat.js"></script><script src="data/emer.js"></script><script src="data/damage.js"></script>
+<script src="common.js?v=2110"></script>
+<script>document.write('<script src="data/dash_data.js?t=' + Date.now() + '"><\/script>');</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var D = window.DASH.D, E = window.DASH.E, M = D.months, NM = M.length;
+  var IDX = [['통합', '통합 가뭄', 'IDI', '#3a2818'], ['기상', '기상학적 가뭄', 'SPI6', '#4a78c2'], ['논', '농업적 가뭄·논', 'SRSI-A', '#5f8a4a'], ['밭', '농업적 가뭄·밭', 'SSMI', '#b98a2e'], ['수문', '수문학적 가뭄', 'SRSI-H', '#c8352b']];
+  var WT = [['기상', '기상 가뭄'], ['농업', '농업용수'], ['생공', '생활·공업용수']];
+  var SN = ['정상', '관심', '주의', '경계', '심각'];
+  var ICO = {cal: '', pin: '', lay: '', drop: '', leaf: '', ppl: '', cloud: ''};
+  function stg(v) { return v === null || v === undefined ? -1 : v > -1 ? 0 : v > -1.5 ? 1 : v > -2 ? 2 : v > -2.5 ? 3 : 4; }
+  function badge(s, t) { return s < 0 ? '<span class="bd bx">' + (t || '자료 없음') + '</span>' : '<span class="bd b' + s + '">' + (t || SN[s]) + '</span>'; }
+  function short(sd) { return sd.replace('특별자치도', '').replace('특별자치시', '').replace('특별시', '').replace('광역시', '').replace(/^(충청|전라|경상)(북|남)도$/, function (_, a, b) { return a[0] + b; }).replace(/도$/, ''); }
+  function ym2k(m) { return m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월'; }
+  function ymS(m) { return "'" + m.slice(2, 4) + '.' + (+m.slice(5)); }
+
+  var R = D.r.map(function (a) {
+    return { code: a[0], sd: a[1], sgg: a[2], d: a[3],
+      v: a[4].split(';').map(function (s) { return s.split(',').map(function (x) { return x === '' ? null : +x / 100; }); }),
+      w: [0, 1, 2].map(function (k) { return a[5].slice(k * NM, k * NM + NM); }) };
+  });
+  var BY = {}; R.forEach(function (r) { BY[r.code] = r; });
+  var SDS = []; R.forEach(function (r) { if (SDS.indexOf(r.sd) < 0) SDS.push(r.sd); });
+  R.forEach(function (r) {
+    var m = r.d.match(/^M(-?\d+) (-?\d+)l([^zM]*)z/), x = +m[1], y = +m[2], n = m[3].split(' '), x0 = x, x1 = x, y0 = y, y1 = y;
+    for (var i = 0; i + 1 < n.length; i += 2) { x += +n[i]; y += +n[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    r.ins = r.sd.indexOf('제주') === 0 ? 'J' : r.sgg === '울릉군' ? 'U' : ''; r.bb = [x0, y0, x1, y1];
+  });
+  function wst(r, k, i) { var c = r.w[k][i]; return c === 'x' || c === undefined || c === '' ? -1 : Math.min(4, +c); }
+
+  var S = { y: '', y1: '', k: 0, sd: '', code: '', dm: '' };
+  function scope() { return S.code ? [BY[S.code]] : R.filter(function (r) { return !S.sd || r.sd === S.sd; }); }
+  function scName() { return S.code ? short(BY[S.code].sd) + ' ' + BY[S.code].sgg : S.sd ? S.sd : '전국'; }
+  function ratioAt(sc, i, k) { var n = 0, t = 0; sc.forEach(function (r) { var v = r.v[k || 0][i]; if (v !== null) { t++; if (v <= -1) n++; } }); return t ? n / t : null; }
+  function meanAt(sc, k, i) { var s = 0, n = 0; sc.forEach(function (r) { var v = r.v[k][i]; if (v !== null) { s += v; n++; } }); return n ? s / n : null; }
+  var natR = M.map(function (_, i) { return ratioAt(R, i); });
+  var YEARS = []; M.forEach(function (m) { var y = m.slice(0, 4); if (YEARS.indexOf(y) < 0) YEARS.push(y); });
+  var ymax = {}; M.forEach(function (m, i) { var y = m.slice(0, 4); if (natR[i] !== null && (ymax[y] === undefined || natR[i] > ymax[y])) ymax[y] = natR[i]; });
+  S.y = S.y1 = YEARS.indexOf('2022') >= 0 ? '2022' : YEARS.slice().sort(function (a, b) { return (ymax[b] || 0) - (ymax[a] || 0); })[0];
+  function inY(y) { return y >= S.y && y <= S.y1; }
+  function YT() { return S.y === S.y1 ? S.y + '년' : S.y + '~' + S.y1 + '년'; }
+  function YI() { var o = []; M.forEach(function (m, i) { if (inY(m.slice(0, 4))) o.push(i); }); return o; }
+  // 그 해 가장 낮은 값(가장 건조)과 그 달
+  function ymin(r, k) { var best = null, bi = -1; YI().forEach(function (i) { var v = r.v[k][i]; if (v !== null && (best === null || v < best)) { best = v; bi = i; } }); return [best, bi]; }
+  function wyear(r, k) { var m = -1; YI().forEach(function (i) { var c = wst(r, k, i); if (c > m) m = c; }); return m; }
+  function hasWarnYear() { return YI().some(function (i) { return R.some(function (r) { return r.w[0][i] !== 'x'; }); }); }
+
+  /* ── 타임라인 · 월 ── */
+  var WN = 20;
+  function drawPick() {
+    var ys = S.y, yi = YEARS.indexOf(S.y1);
+    if (S.t0 === undefined) S.t0 = Math.max(0, YEARS.length - WN);   // 처음엔 최근 20년
+    if (S.keep) S.keep = 0; else if (yi < S.t0 || yi >= S.t0 + WN) S.t0 = Math.max(0, Math.min(YEARS.length - WN, yi - WN + 1));
+    var VIS = YEARS.slice(S.t0, S.t0 + WN), rank = YEARS.slice().sort(function (a, b) { return (ymax[b] || 0) - (ymax[a] || 0); });
+    $('tlPrev').disabled = S.t0 <= 0; $('tlNext').disabled = S.t0 + WN >= YEARS.length;
+    $('years').style.gridTemplateColumns = 'repeat(' + VIS.length + ',minmax(0,1fr))';
+    $('years').innerHTML = VIS.map(function (y) { var v = ymax[y] || 0, ri = rank.indexOf(y), l = ri < 6 ? 3 : ri < 14 ? 2 : ri < 24 ? 1 : 0;
+      return '<button type="button" class="l' + l + (inY(y) ? ' on' : '') + (S.y !== S.y1 && inY(y) ? (y === S.y ? ' rs' : y === S.y1 ? ' re' : ' rm') : '') + '" data-y="' + y + '" title="' + y + '년 · 가장 심했던 달 가뭄 시군구 ' + Math.round(v * 100) + '%"><i></i><span>' + y + '</span></button>'; }).join('');
+    $('yLab').textContent = YT();
+    var sc = scope(), yl = YEARS.filter(inY), n = 12 * yl.length, W = 440, H = 46, bw = W / n, g = '';
+    $('mSub').textContent = S.code ? '월별 통합 가뭄지수 단계' : '월별 가뭄 시군구 비율 (통합 관심 이상)';
+    for (var mm = 0; mm < n; mm++) {
+      var y2 = yl[Math.floor(mm / 12)], m = mm % 12 + 1, key = y2 + '-' + (m < 10 ? '0' : '') + m, i = M.indexOf(key), x = mm * bw, hh, col, tt;
+      if (i < 0) continue;
+      if (S.code) { var s0 = stg(BY[S.code].v[0][i]); hh = s0 < 0 ? 0 : (s0 + 1) / 5; col = s0 < 0 ? '#ddd' : 'var(--s' + s0 + ')'; tt = s0 < 0 ? '자료 없음' : SN[s0]; }
+      else { var q = ratioAt(sc, i) || 0; hh = q; col = q >= .5 ? '#8c5a36' : q >= .3 ? '#b98a60' : q >= .15 ? '#d8b892' : '#e9d8c4'; tt = Math.round(q * 100) + '%'; }
+      g += '<rect x="' + (x + bw * .12).toFixed(1) + '" y="' + (H - Math.max(1.5, hh * H)).toFixed(1) + '" width="' + (bw * .76).toFixed(1) + '" height="' + Math.max(1.5, hh * H).toFixed(1) + '" fill="' + col + '"><title>' + key + ' · ' + tt + '</title></rect>';
+      if (m === 1 && yl.length > 1) g += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + (H + 4) + '" stroke="#d8cfc5" stroke-dasharray="2 2"/>';
+    }
+    var lab = '';
+    if (yl.length > 1) yl.forEach(function (y3, j) { lab += '<text x="' + (j * 12 * bw + 3) + '" y="' + (H + 15) + '">' + y3 + '</text>'; });
+    else [1, 4, 7, 10, 12].forEach(function (m) { lab += '<text x="' + ((m - .5) * bw) + '" y="' + (H + 15) + '" text-anchor="middle">' + m + '월</text>'; });
+    $('mons').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" width="100%" height="' + (H + 18) + '" style="display:block;overflow:visible"><line x1="0" x2="' + W + '" y1="' + H + '" y2="' + H + '" stroke="#cfc6bc"/>' + g + '<g font-size="11" fill="#6b6259" font-weight="700">' + lab + '</g></svg>';
+    return;
+    $('mons').innerHTML = cells;
+  }
+
+  /* ── 지도 ── */
+  var VB = [196, -6, 548, 824], U = [692, 112, 52, 52], J = [580, 718, 160, 94];
+  function svgMap(svg, cls) {
+    var sdx = S.sd, vb = VB, zoomJ = false;
+    if (sdx) {
+      var sel = R.filter(function (r) { return r.sd === sdx; }), b = [1e9, 1e9, -1e9, -1e9];
+      sel.forEach(function (r) { if (r.ins) return; b = [Math.min(b[0], r.bb[0]), Math.min(b[1], r.bb[1]), Math.max(b[2], r.bb[2]), Math.max(b[3], r.bb[3])]; });
+      if (sel.some(function (r) { return r.ins === 'J'; })) { b = [224, 908, 350, 988]; zoomJ = true; }
+      var pw = (b[2] - b[0]) * .08 + 6, ph = (b[3] - b[1]) * .08 + 6; vb = [b[0] - pw, b[1] - ph, b[2] - b[0] + 2 * pw, b[3] - b[1] + 2 * ph];
+    }
+    svg.setAttribute('viewBox', vb.join(' ')); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    function p(r) { return '<path class="rg ' + cls(r) + (S.code === r.code ? ' sel' : '') + (sdx && r.sd !== sdx ? ' dim' : '') + '" data-c="' + r.code + '" d="' + r.d + '"></path>'; }
+    var main = R.filter(function (r) { return !r.ins; }).map(p).join('');
+    if (zoomJ) svg.innerHTML = R.filter(function (r) { return r.ins === 'J'; }).map(p).join('');
+    else if (sdx) svg.innerHTML = main;
+    else svg.innerHTML = main +
+      '<rect class="inset" x="' + U[0] + '" y="' + U[1] + '" width="' + U[2] + '" height="' + U[3] + '" rx="4"></rect><text class="it" x="' + (U[0] + 2) + '" y="' + (U[1] - 4) + '">울릉</text>' +
+      '<svg x="' + (U[0] + 5) + '" y="' + (U[1] + 5) + '" width="' + (U[2] - 10) + '" height="' + (U[3] - 10) + '" viewBox="969 198 26 25">' + R.filter(function (r) { return r.ins === 'U'; }).map(p).join('') + '</svg>' +
+      '<rect class="inset" x="' + J[0] + '" y="' + J[1] + '" width="' + J[2] + '" height="' + J[3] + '" rx="4"></rect><text class="it" x="' + (J[0] + 6) + '" y="' + (J[1] + 15) + '">제주</text>' +
+      '<svg x="' + (J[0] + 6) + '" y="' + (J[1] + 6) + '" width="' + (J[2] - 12) + '" height="' + (J[3] - 12) + '" viewBox="224 908 126 80">' + R.filter(function (r) { return r.ins === 'J'; }).map(p).join('') + '</svg>';
+  }
+  function drawMap() {
+    $('mapS').textContent = '통합 · ' + YT() + ' 중 가장 심했던 단계';
+    svgMap($('map'), function (r) { var s0 = stg(ymin(r, 0)[0]); return s0 < 0 ? 'fx' : 'f' + s0; });
+    var c = [0, 0, 0, 0, 0]; R.filter(function (r) { return !S.sd || r.sd === S.sd; }).forEach(function (r) { var s0 = stg(ymin(r, 0)[0]); if (s0 >= 0) c[s0]++; });
+    $('lg').innerHTML = SN.map(function (n, i) { return '<span class="b' + i + '">' + n + ' ' + c[i] + '</span>'; }).join('');
+  }
+
+  /* ── 사례 기간: 고른 달을 중심으로 가뭄(관심 이상)이 이어진 달 ── */
+  function dryAt(i) { var sc = scope(); if (S.code) return stg(BY[S.code].v[0][i]) >= 1; var q = ratioAt(sc, i); return q !== null && q >= (S.sd ? .3 : .2); }
+  function period() {   // 그 해와 겹치는 가장 긴 가뭄 기간 (해를 넘어갈 수 있음)
+    var best = null; YI().forEach(function (i) { if (!dryAt(i)) return; var a = i, b = i; while (a > 0 && dryAt(a - 1)) a--; while (b < NM - 1 && dryAt(b + 1)) b++; if (!best || b - a > best[1] - best[0]) best = [a, b]; });
+    return best;
+  }
+
+  /* ── 사례 개요 ── */
+  function drawCase() {
+    $('cYear').textContent = YT();
+    var sc = scope(), pd = period(), rows = [];
+    rows.push(['기간', ICO.cal, pd ? ym2k(M[pd[0]]) + ' ~ ' + ym2k(M[pd[1]]) + ' <span class="na">(' + (pd[1] - pd[0] + 1) + '개월)</span>' + (M[pd[0]].slice(0, 4) !== M[pd[1]].slice(0, 4) && (M[pd[0]].slice(0, 4) !== S.y || M[pd[1]].slice(0, 4) !== S.y1) ? '<button type="button" class="span-b" data-a="' + M[pd[0]].slice(0, 4) + '" data-b="' + M[pd[1]].slice(0, 4) + '">' + M[pd[0]].slice(0, 4) + '~' + M[pd[1]].slice(0, 4) + '년 연속으로 보기 ›</button>' : '') : '<span class="na">' + YT() + '에는 가뭄(관심 이상)이 넓게 이어지지 않았음</span>']);
+    var top = sc.map(function (r) { var q = ymin(r, 0); return [r, q[0], q[1]]; }).filter(function (x) { return x[1] !== null; }).sort(function (a, b) { return a[1] - b[1]; }).slice(0, 3);
+    rows.push(['주요 지역', ICO.pin, top.map(function (x) { return '<b>' + (S.code ? scName() : S.sd ? x[0].sgg : short(x[0].sd) + ' ' + x[0].sgg) + '</b> ' + x[1].toFixed(2) + ' <span class="na">(' + (+M[x[2]].slice(5)) + '월)</span>'; }).join(' · ') || '<span class="na">–</span>']);
+    var li = [];
+    IDX.slice(1).forEach(function (x, kk) { var k = kk + 1, n = 0, w = -1;
+      sc.forEach(function (r) { var s0 = stg(ymin(r, k)[0]); if (s0 >= 1) n++; if (s0 > w) w = s0; });
+      if (n) li.push('<b>' + x[0] + '</b> ' + (S.code ? SN[w] : n + '곳 (최대 ' + SN[w] + ')')); });
+    var st = sc.some(function (r) { return [1, 2, 3].some(function (k) { return stg(ymin(r, k)[0]) >= 1; }); }), lt = sc.some(function (r) { return stg(ymin(r, 4)[0]) >= 1; });
+    var head = st && lt ? '<b>농업과 수문 가뭄이 함께 나타남</b> (SL)' : lt ? '<b>수문 가뭄 중심</b> (L · 저수지 영향)' : st ? '<b>농업·기상 가뭄 중심</b> (S · 논·밭 영향)' : '';
+    rows.push(['가뭄 특성', ICO.lay, (head ? head + '<br>' : '') + (li.length ? '<span class="na">관심 이상</span> ' + li.join(' · ') : (head ? '' : '<span class="na">뚜렷한 가뭄 없음</span>'))]);
+    $('kv').innerHTML = rows.map(function (r) { return '<div><dt>' + r[1] + r[0] + '</dt><dd>' + r[2] + '</dd></div>'; }).join('');
+  }
+
+  /* ── 선 그래프 ── */
+  function lineChart(box, series, labels, opt) {
+    var W = box.clientWidth || 400, H = box.clientHeight || 220, L = 34, Rr = 10, T = 8, B = 22, w = W - L - Rr, h = H - T - B, n = labels.length;
+    var y0 = opt.y0, y1 = opt.y1, X = function (i) { return L + (n < 2 ? w / 2 : i * w / (n - 1)); }, Y = function (v) { return T + (y0 - v) / (y0 - y1) * h; };
+    var s = '';
+    (opt.bands || []).forEach(function (b) { s += '<rect x="' + L + '" width="' + w + '" y="' + Y(b[0]) + '" height="' + (Y(Math.max(b[1], y1)) - Y(b[0])) + '" fill="' + b[2] + '"></rect>'; });
+    (opt.grid || []).forEach(function (g) { s += '<line class="gl" x1="' + L + '" x2="' + (L + w) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"></line><text class="ax" x="' + (L - 6) + '" y="' + (Y(g) + 4) + '" text-anchor="end">' + g.toFixed(1) + '</text>'; });
+    (opt.hl || []).forEach(function (g) { s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + Y(g[0]) + '" y2="' + Y(g[0]) + '" stroke="' + g[1] + '" stroke-dasharray="5 4" stroke-width="1.3"></line><text class="ax" x="' + (L + w - 2) + '" y="' + (Y(g[0]) - 3) + '" text-anchor="end" style="fill:' + g[1] + '">' + g[2] + '</text>'; });
+    if (opt.span) s += '<rect x="' + X(opt.span[0]) + '" y="' + T + '" width="' + Math.max(2, X(opt.span[1]) - X(opt.span[0])) + '" height="' + h + '" fill="rgba(122,85,52,.08)"></rect>';
+    if (opt.mark !== undefined && opt.mark >= 0) s += '<line x1="' + X(opt.mark) + '" x2="' + X(opt.mark) + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#3a2818" stroke-dasharray="3 3" stroke-width="1"></line>';
+    var step = Math.max(1, Math.ceil(n / 13));
+    labels.forEach(function (lb, i) { if (i % step === 0 || i === n - 1) s += '<text class="ax" x="' + X(i) + '" y="' + (H - 5) + '" text-anchor="middle">' + lb + '</text>'; });
+    series.forEach(function (se) {
+      var d = '', on = false; se.v.forEach(function (v, i) { if (v === null) { on = false; return; } var c = Math.max(y1, Math.min(y0, v)); d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(c).toFixed(1); on = true; });
+      s += '<path d="' + d + '" fill="none" stroke="' + se.c + '" stroke-width="' + (se.w || 2) + '" stroke-linejoin="round"></path>';
+      if (se.dots) se.v.forEach(function (v, i) { if (v !== null) s += '<circle cx="' + X(i) + '" cy="' + Y(Math.max(y1, Math.min(y0, v))) + '" r="3" fill="#fff" stroke="' + se.c + '" stroke-width="1.6"><title>' + labels[i] + ' ' + v.toFixed(2) + '</title></circle>'; });
+    });
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '">' + s + '</svg>';
+  }
+  function seriesFor(k, a, b) { var sc = scope(), out = []; for (var i = a; i <= b; i++) out.push(S.code ? BY[S.code].v[k][i] : meanAt(sc, k, i)); return out; }
+  var TH = [[-1, '#4a78c2', '관심 −1.0'], [-1.5, '#d9a400', '주의 −1.5'], [-2, '#e5832f', '경계 −2.0'], [-2.5, '#c8352b', '심각 −2.5']];
+
+  function drawCmp() {
+    $('tabs').innerHTML = IDX.map(function (x, k) { return '<button type="button" data-k="' + k + '" class="' + (k === S.k ? 'on' : '') + '">' + x[2] + ' (' + x[0] + ')</button>'; }).join('');
+    var yi = YI(), a = yi[0], b = yi[yi.length - 1], labels = [];
+    for (var i = a; i <= b; i++) labels.push(b - a > 11 ? ([1, 7].indexOf(+M[i].slice(5)) >= 0 ? ymS(M[i]) : '') : (+M[i].slice(5)) + '월');
+    $('cmpS').textContent = scName() + (S.code ? '' : ' 평균') + ' · ' + YT();
+    lineChart($('cmp'), [{ v: seriesFor(S.k, a, b), c: IDX[S.k][3], dots: b - a <= 11, w: 2.2 }], labels,
+      { y0: 2, y1: -3, grid: [2, 1, 0, -1, -2, -3], hl: TH, bands: [[-1, -3, 'rgba(200,53,43,.05)']] });
+  }
+
+  function drawTrend() {
+    var pd = period(), yi = YI(), a = Math.min(yi[0], pd ? pd[0] : 1e9), b = Math.max(yi[yi.length - 1], pd ? pd[1] : -1);
+    a = Math.max(0, a - 3); b = Math.min(NM - 1, b + 3);
+    if (b - a > 36) { a = Math.max(0, yi[0] - 12); b = Math.min(NM - 1, yi[yi.length - 1] + 12); }
+    var labels = []; for (var i = a; i <= b; i++) labels.push(ymS(M[i]));
+    var ks = [0, 1, 2, 4];
+    if (!$('trS')) return;
+    $('trS').textContent = scName() + (S.code ? '' : ' 평균') + ' · ' + ym2k(M[a]) + ' ~ ' + ym2k(M[b]);
+    var bands = []; // 그 해 표시
+    lineChart($('trend'), ks.map(function (k) { return { v: seriesFor(k, a, b), c: IDX[k][3], w: k === 0 ? 2.8 : 1.8 }; }), labels,
+      { y0: 2, y1: -3, grid: [2, 1, 0, -1, -2, -3], hl: [[-1, '#4a78c2', '관심'], [-2, '#e5832f', '경계']], span: [yi[0] - a, yi[yi.length - 1] - a] });
+    $('trL').innerHTML = ks.map(function (k) { return '<span><i style="background:' + IDX[k][3] + '"></i>' + IDX[k][2] + ' (' + IDX[k][0] + ')</span>'; }).join('') + '<span><i style="background:rgba(122,85,52,.18);height:10px;vertical-align:-1px"></i>' + YT() + '</span>';
+  }
+
+  /* ── 주요 영향 · 상세정보 (예·경보, 체감가뭄) ── */
+  var IMPT = [
+    ['수자원', ICO.drop, 2, '저수지 저수량 감소, 용수공급 조정'],
+    ['농업', ICO.leaf, 1, '농업용수 부족, 작물 생육 저하'],
+    ['기상', ICO.cloud, 0, '강수 부족 지속']
+  ];
+  function wmax(sc, k, i) { var m = -1, n = 0; sc.forEach(function (r) { var c = wst(r, k, i); if (c > m) m = c; if (c >= 1) n++; }); return [m, n]; }
+  var P = E.pdi;
+  // 사회 가뭄: 체감가뭄지수(PDI) 7단계 색 · 언론노출 Level 1~4 → 관심~심각
+  var PC = { '-1': '#7b5ea7', '0': '#eeeae4', '1': '#9ccbea', '2': '#4a78c2', '3': '#e3b93b', '4': '#e5832f', '5': '#c8352b' };
+  function pdiCell(v, m) { if (v === null || v === undefined) return '<div class="c na" title="' + m + ' · 자료 없음"></div>'; if (v === -999) v = 0; return '<div class="c" style="background:' + PC[v] + '" title="' + m + ' · 체감 ' + P.levels[v] + '"></div>'; }
+  function face(pol, x, y, r, sw) {   // 1 긍정(웃음) · -1 부정(찡그림) · 0 중립
+    var c = pol > 0 ? '#3d68b3' : pol < 0 ? '#c8352b' : '#8a8178', k = r / 10, m;
+    if (pol > 0) m = 'M' + (x - 4.6 * k) + ' ' + (y + 2 * k) + 'Q' + x + ' ' + (y + 7 * k) + ' ' + (x + 4.6 * k) + ' ' + (y + 2 * k);
+    else if (pol < 0) m = 'M' + (x - 4.6 * k) + ' ' + (y + 5.6 * k) + 'Q' + x + ' ' + (y + 1 * k) + ' ' + (x + 4.6 * k) + ' ' + (y + 5.6 * k);
+    else m = 'M' + (x - 4.2 * k) + ' ' + (y + 3.8 * k) + 'L' + (x + 4.2 * k) + ' ' + (y + 3.8 * k);
+    return '<g><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + c + '" stroke-width="' + (sw || 1.6 * k) + '"/><circle cx="' + (x - 3.3 * k) + '" cy="' + (y - 2.2 * k) + '" r="' + 1.25 * k + '" fill="' + c + '"/><circle cx="' + (x + 3.3 * k) + '" cy="' + (y - 2.2 * k) + '" r="' + 1.25 * k + '" fill="' + c + '"/><path d="' + m + '" fill="none" stroke="' + c + '" stroke-width="' + 1.6 * k + '" stroke-linecap="round"/></g>';
+  }
+  var SDF = {}; P.sido.forEach(function (n) { SDF[n] = n; });
+  function emoAt(sd, j) { var a = (P.emo || {})[sd]; return a && j >= 0 ? a[j] : null; }
+  function drawEmo(ms, js, sd0) {
+    if (!P.emo) return;
+    var jm = P.months.indexOf(S.em), mlab = S.em ? (+S.em.slice(0, 4)) + '년 ' + (+S.em.slice(5)) + '월' : '';
+    $('emoS').textContent = (sd0 || '전국') + ' · ' + mlab;
+    // 지도: 시도별 우세 감정
+    var g = {}; R.forEach(function (r) { var k = short(r.sd); (g[k] = g[k] || []).push(r); });
+    var tf = function (x, y, r) { return r.ins === 'J' ? [J[0] + 6 + (x - 224) * (J[2] - 12) / 126, J[1] + 6 + (y - 908) * (J[3] - 12) / 80] : [x, y]; };
+    var body = '', icons = '';
+    Object.keys(g).forEach(function (k) {
+      var e = emoAt(k, jm), pol = e ? e[0] : null, fill = pol === null ? '#f2efeb' : pol > 0 ? '#d6e2f5' : pol < 0 ? '#f5d3cf' : '#ebe7e1';
+      var rs = g[k].filter(function (r) { return r.ins !== 'U'; }), b = [1e9, 1e9, -1e9, -1e9], ccx = 0, ccy = 0;
+      var ps = rs.map(function (r) { var q = tf(r.bb[0], r.bb[1], r), q2 = tf(r.bb[2], r.bb[3], r); ccx += (q[0] + q2[0]) / 2 / rs.length; ccy += (q[1] + q2[1]) / 2 / rs.length; b = [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q2[0]), Math.max(b[3], q2[1])];
+        return r.ins === 'J' ? '<g transform="translate(' + (J[0] + 6) + ',' + (J[1] + 6) + ') scale(' + ((J[2] - 12) / 126) + ',' + ((J[3] - 12) / 80) + ') translate(-224,-908)"><path d="' + r.d + '" fill="' + fill + '"/></g>' : '<path d="' + r.d + '" fill="' + fill + '"/>'; }).join('');
+      body += '<g class="eg' + (sd0 === k ? ' on' : '') + '" data-esd="' + k + '"><title>' + k + ' · ' + (e ? (e[0] > 0 ? '긍정 우세' : e[0] < 0 ? '부정 우세' : '중립') + (e[1] ? ' (' + e[1] + ')' : '') + ' · 기사 ' + e[6] + '건' : '자료 없음') + '</title>' + ps + '</g>';
+      if (e) { var cx = ccx, cy = ccy, off = { '경기': [-30, 40], '서울': [0, -4], '인천': [44, 18], '세종': [-6, -14], '대전': [10, 12], '충남': [-24, 6], '충북': [10, -10], '대구': [-4, 0], '경북': [18, -20], '울산': [10, -6], '부산': [10, 6], '광주': [-6, 0], '전남': [-4, 30], '제주': [0, 0] }[k] || [0, 0];
+        icons += '<g style="pointer-events:none">' + face(e[0], cx + off[0], cy + off[1], 19) + '</g>'; }
+    });
+    var es = $('emoMap'); es.setAttribute('viewBox', '230 20 520 800'); es.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    es.innerHTML = body + '<rect x="' + J[0] + '" y="' + J[1] + '" width="' + J[2] + '" height="' + J[3] + '" rx="4" fill="none" stroke="#e3dcd3"/>' + icons;
+    // Top 3
+    var e, pos = [], neg = [], np = 0, nn = 0, na = 0;
+    if (sd0) { e = emoAt(sd0, jm); if (e) { pos = e[2]; neg = e[3]; np = e[4]; nn = e[5]; na = e[6]; } }
+    else { var acc = { p: {}, n: {} }; P.sido.forEach(function (k) { var x = emoAt(k, jm); if (!x) return; np += x[4]; nn += x[5]; na += x[6];
+        x[2].forEach(function (t) { acc.p[t[0]] = (acc.p[t[0]] || 0) + t[1] * x[6]; }); x[3].forEach(function (t) { acc.n[t[0]] = (acc.n[t[0]] || 0) + t[1] * x[6]; }); });
+      var tp = function (o) { return Object.keys(o).map(function (k) { return [k, na ? Math.round(o[k] / na * 10) / 10 : 0]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3); };
+      pos = tp(acc.p); neg = tp(acc.n); }
+    var col = function (lst, pol, ttl, cls) { var mx = Math.max.apply(null, lst.map(function (t) { return t[1]; }).concat([1]));
+      return '<div class="' + cls + '"><h4>' + ttl + '</h4>' + (lst.length ? lst.map(function (t) { return '<div class="it"><svg viewBox="-12 -12 24 24">' + face(pol, 0, 0, 10.5) + '</svg><span>' + t[0] + '</span><em>' + t[1] + '%</em><span class="bar"><i style="width:' + (t[1] / mx * 100) + '%;background:' + (pol > 0 ? '#3d68b3' : '#c8352b') + '"></i></span></div>'; }).join('') : '<div class="none">해당 감정 기사 없음</div>') + '</div>'; };
+    $('emoTop').innerHTML = jm < 0 || !na ? '<div class="none" style="grid-column:1/-1;padding-top:40px;text-align:center">' + (jm < 0 ? '감정 분석 자료 없음 (2020년부터)' : mlab + ' 가뭄 기사 없음') + '</div>'
+      : col(neg, -1, '부정 감정 Top 3', 'ng') + col(pos, 1, '긍정 감정 Top 3', 'ps') + '<div class="cnt">기사 ' + na + '건 · 긍정 ' + np + ' · 부정 ' + nn + ' · 중립 ' + Math.max(0, na - np - nn) + '</div>';
+    // 시계열: IDI(선) + 긍정·부정 기사 수(막대)
+    var sv = $('emoTs'), W = sv.clientWidth || 500, H = sv.clientHeight || 260, L = 34, Rr = 34, T = 8, B = 22, iw = W - L - Rr, ih = H - T - B, n = ms.length, bw = iw / n;
+    var sc = S.code ? [BY[S.code]] : sd0 ? R.filter(function (r) { return short(r.sd) === sd0; }) : R;
+    var pv = js.map(function (j) { var x = 0, y = 0; (sd0 ? [sd0] : P.sido).forEach(function (k) { var q = emoAt(k, j); if (q) { x += q[4]; y += q[5]; } }); return [x, y]; });
+    var mx = 1; pv.forEach(function (q) { mx = Math.max(mx, q[0], q[1]); }); mx = Math.ceil(mx / 5) * 5;
+    var Y1 = function (v) { return T + ih - v / mx * ih; }, Y2 = function (v) { return T + (2 - v) / 5 * ih; };
+    var o = '';
+    [0, .5, 1].forEach(function (f) { var v = Math.round(mx * f); o += '<line x1="' + L + '" x2="' + (L + iw) + '" y1="' + Y1(v) + '" y2="' + Y1(v) + '" stroke="#eee8e0"/><text x="' + (L - 5) + '" y="' + (Y1(v) + 3.5) + '" text-anchor="end" font-size="10" fill="#8a8178">' + v + '</text>'; });
+    [2, 0, -1, -2, -3].forEach(function (v) { o += '<text x="' + (L + iw + 5) + '" y="' + (Y2(v) + 3.5) + '" font-size="10" fill="#8a8178">' + v.toFixed(1) + '</text>'; });
+    o += '<line x1="' + L + '" x2="' + (L + iw) + '" y1="' + Y2(-1) + '" y2="' + Y2(-1) + '" stroke="#4a78c2" stroke-dasharray="3 3" opacity=".6"/>';
+    pv.forEach(function (q, i) { var x = L + i * bw, w = Math.max(1.5, bw * .34), sel = ms[i] === S.em;
+      if (sel) o += '<rect x="' + x + '" y="' + T + '" width="' + bw + '" height="' + ih + '" fill="rgba(122,85,52,.10)"/>';
+      o += '<rect x="' + (x + bw / 2 - w - .5) + '" y="' + Y1(q[0]) + '" width="' + w + '" height="' + (T + ih - Y1(q[0])) + '" fill="#6f93d0"><title>' + ms[i] + ' 긍정 ' + q[0] + '</title></rect><rect x="' + (x + bw / 2 + .5) + '" y="' + Y1(q[1]) + '" width="' + w + '" height="' + (T + ih - Y1(q[1])) + '" fill="#d9675d"><title>' + ms[i] + ' 부정 ' + q[1] + '</title></rect>';
+      var mo = +ms[i].slice(5); if (n <= 12 || mo === 1 || mo === 7) o += '<text x="' + (x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="#8a8178">' + (n <= 12 ? mo + '월' : ms[i].slice(2, 4) + '.' + mo) + '</text>'; });
+    var pts = []; YI().forEach(function (i, k) { var v = meanAt(sc, 0, i); if (v !== null) pts.push([L + k * bw + bw / 2, Y2(Math.max(-3, Math.min(2, v)))]); });
+    if (pts.length) o += '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#3a2818" stroke-width="2"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.4" fill="#3a2818"/>'; }).join('');
+    sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H); sv.innerHTML = o;
+    $('emoTsH').innerHTML = '<span><i style="background:#6f93d0"></i>긍정 기사</span><span><i style="background:#d9675d"></i>부정 기사</span><span><i style="background:#3a2818;height:3px"></i>통합가뭄지수 (오른쪽 축)</span>';
+  }
+  (function () { var l = document.querySelectorAll('.emo-lg svg'); if (l.length === 3) [1, -1, 0].forEach(function (pol, i) { l[i].innerHTML = face(pol, 0, 0, 10.5); }); })();
+  function drawSoc() {
+    var yi = YI(), ms = yi.map(function (i) { return M[i]; }), js = ms.map(function (m) { return P.months.indexOf(m); }), n = ms.length;
+    var sd0 = S.code ? short(BY[S.code].sd) : S.sd ? short(S.sd) : '';
+    $('socS').textContent = (sd0 ? sd0 + (S.code ? ' (시도 단위)' : '') : '전국 17개 시도') + ' · ' + YT();
+    $('socL').innerHTML = '<span><b>체감가뭄</b></span>' + ['0', '1', '2', '3', '4', '5', '-1'].map(function (k) { return '<span><i style="background:' + PC[k] + '"></i>' + P.levels[k] + '</span>'; }).join('') + (sd0 ? '<span style="margin-left:8px"><b>통합가뭄지수 · 언론노출</b></span>' + SN.slice(1).map(function (nm, i) { return '<span><i style="background:' + SC[i + 1] + '"></i>' + nm + '</span>'; }).join('') : '');
+    if (ms.indexOf(S.em) < 0 || P.months.indexOf(S.em) < 0) { var bm = null, bv = -1; js.forEach(function (j, k) { if (j < 0) return; var v = sd0 ? ((P.newsSido[sd0] || [])[j] || 0) : (P.news[j] || 0); if (v > bv) { bv = v; bm = ms[k]; } }); S.em = bm; }
+    setTimeout(function () { drawEmo(ms, js, sd0); }, 0);
+    if (!js.some(function (j) { return j >= 0; })) { $('soc').innerHTML = '<div class="soc-na">' + YT() + ' 체감가뭄 자료 없음 · 2020년부터 있습니다</div>'; return; }
+    var cols = 'grid-template-columns:112px repeat(' + n + ',minmax(0,1fr))', h = '', multi = n > 12;
+    var mh = '<div></div>' + ms.map(function (m) { var mo = +m.slice(5); return '<div class="mh">' + (multi ? (mo === 1 || m === ms[0] ? m.slice(2, 4) + '.' + mo : (mo % 3 === 1 ? mo : '')) : mo + '월') + '</div>'; }).join('');
+    if (!sd0) {
+      h = mh + P.sido.map(function (sd) { var a = P.pdi[sd] || []; return '<div class="lb">' + sd + '</div>' + js.map(function (j, k) { return pdiCell(j < 0 ? null : a[j], ms[k]); }).join(''); }).join('');
+    } else {
+      var nw = (P.newsSido[sd0] || []), mx = 1; js.forEach(function (j) { if (j >= 0 && nw[j] > mx) mx = nw[j]; });
+      var full = R.filter(function (r) { return short(r.sd) === sd0; });
+      h = '<div class="lb">가뭄 기사 수<small>월별</small></div>' + js.map(function (j) { var v = j < 0 ? null : nw[j]; return '<div class="nb">' + (v === null ? '' : '<em>' + v + '</em><i style="height:' + Math.max(2, v / mx * 70) + 'px"></i>') + '</div>'; }).join('') + mh;
+      h += '<div class="lb">통합가뭄지수<small>IDI · 시도 평균</small></div>' + yi.map(function (i, k) { var v = meanAt(full, 0, i), s0 = stg(v); return v === null ? '<div class="c na"></div>' : '<div class="c" style="background:' + (s0 <= 0 ? '#eeeae4' : SC[s0]) + '" title="' + ms[k] + ' · IDI ' + v.toFixed(2) + ' ' + SN[s0] + '"></div>'; }).join('');
+      h += '<div class="lb">언론가뭄노출<small>Level 1~4</small></div>' + js.map(function (j, k) { var v = j < 0 ? null : (P.media[sd0] || [])[j]; if (v === null || v === undefined) return '<div class="c na"></div>'; if (v === -999 || v < 1) return '<div class="c" style="background:#eeeae4" title="' + ms[k] + ' · 가뭄 노출 없음"></div>'; return '<div class="c" style="background:' + SC[v] + '" title="' + ms[k] + ' · Level ' + v + ' (' + SN[v] + ')"></div>'; }).join('');
+      h += '<div class="lb">체감가뭄지수<small>PDI</small></div>' + js.map(function (j, k) { return pdiCell(j < 0 ? null : (P.pdi[sd0] || [])[j], ms[k]); }).join('');
+    }
+    $('soc').innerHTML = '<div class="sg' + (sd0 ? '' : ' all') + '" style="' + cols + '">' + h + '</div>';
+    var kids = $('soc').firstChild.children; for (var q = 0; q < kids.length; q++) { var cc = q % (n + 1); if (cc > 0 && !kids[q].classList.contains('nb')) { kids[q].setAttribute('data-m', ms[cc - 1]); if (ms[cc - 1] === S.em) kids[q].classList.add('msel'); } else if (cc > 0) kids[q].setAttribute('data-m', ms[cc - 1]); }
+  }
+  function drawImpact() {
+    var sc = scope(), has = hasWarnYear();
+    $('impS').textContent = YT() + ' 중 최대';
+    var h = IMPT.slice(0, 2).map(function (t) {
+      var mx = -1, n = 0; sc.forEach(function (r) { var c = wyear(r, t[2]); if (c > mx) mx = c; if (c >= 1) n++; });
+      return '<div><dt>' + t[1] + t[0] + '</dt><dd>' + (has ? badge(mx) + '<span>' + (mx >= 1 ? t[3] + (S.code ? '' : ' · ' + n + '곳') : '예·경보 발령 없음') + '</span>' : '<span class="na">예·경보 자료 없음 (2016년 3월부터)</span>') + '</dd></div>';
+    }).join('');
+    var sds = S.code ? [short(BY[S.code].sd)] : S.sd ? [short(S.sd)] : P.sido, js = P.months.map(function (m, j) { return inY(m.slice(0, 4)) ? j : -1; }).filter(function (j) { return j >= 0; });
+    var pm = -1, pn = 0; sds.forEach(function (sd0) { var a = P.pdi[sd0], w = -1; if (!a) return; js.forEach(function (j) { var v = a[j]; if (v === null || v === -999) v = 0; if (v > w) w = v; }); if (w > pm) pm = w; if (w >= 4) pn++; });
+    h += '<div><dt>' + ICO.ppl + '사회·경제</dt><dd>' + (js.length ? '<span class="bd ' + (pm >= 5 ? 'b4' : pm >= 4 ? 'b3' : pm >= 3 ? 'b2' : pm >= 1 ? 'b1' : 'b0') + '">체감 ' + (P.levels[pm] || '정상') + '</span><span>' + (pm >= 3 ? '생활용수 절수 관심, 지역 가뭄 체감 확산' : '가뭄 체감 낮음') + (sds.length > 1 ? ' · 경계 이상 ' + pn + '개 시도' : '') + '</span>' : '<span class="na">체감가뭄 자료 없음 (2020년부터)</span>') + '</dd></div>';
+    $('imp').innerHTML = h;
+  }
+  function drawDetail() {
+    var sc = scope(), yi = YI(), a = yi[0], b = yi[yi.length - 1];
+    $('dtS').textContent = scName() + ' · ' + YT();
+    var rows = IMPT.map(function (t) {
+      var first = -1, last = -1, mx = -1, any = false;
+      for (var i = a; i <= b; i++) { if (sc.some(function (r) { return r.w[t[2]][i] !== 'x'; })) any = true; var m = wmax(sc, t[2], i)[0]; if (m >= 1) { if (first < 0) first = i; last = i; } if (m > mx) mx = m; }
+      return '<tr><td class="k">' + t[1] + t[0] + '</td><td>' + (first < 0 ? '–' : ymS(M[first]) + ' ~ ' + ymS(M[last])) + '</td><td>' + (any ? badge(mx) : '<span class="na">–</span>') + '</td><td class="l">' + (mx >= 1 ? t[3] : any ? '발령 없음' : '<span class="na">자료 없음</span>') + '</td></tr>';
+    });
+    // 지수 기준 가장 심했던 단계
+    var wi = -1; for (var i2 = a; i2 <= b; i2++) sc.forEach(function (r) { var s = stg(r.v[0][i2]); if (s > wi) wi = s; });
+    var fi = -1, la = -1; for (var i3 = a; i3 <= b; i3++) if (sc.some(function (r) { return stg(r.v[0][i3]) >= 1; })) { if (fi < 0) fi = i3; la = i3; }
+    rows.push('<tr><td class="k">' + ICO.lay + '가뭄지수</td><td>' + (fi < 0 ? '–' : ymS(M[fi]) + ' ~ ' + ymS(M[la])) + '</td><td>' + badge(wi) + '</td><td class="l">통합가뭄지수(IDI) 기준 가장 심했던 단계</td></tr>');
+    $('dt').innerHTML = '<tr><th>구분</th><th>기간</th><th>단계(최대)</th><th>주요 영향</th></tr>' + rows.join('');
+    $('dtN').textContent = '예경보 정부 발표 단계(2019년부터 제공)';
+  }
+
+  function drawWarn() {
+    var any = hasWarnYear();
+    $('wS').textContent = YT() + ' 중 가장 높았던 가뭄 예경보 단계';
+    if (!any) { $('wmaps').innerHTML = '<div class="wnone" style="grid-column:1/-1">' + YT() + ' 예·경보 자료 없음 · 예·경보는 2016년 3월부터 있습니다</div>'; return; }
+    $('wmaps').innerHTML = WT.map(function (t, k) {
+      var c = 0; R.filter(function (r) { return !S.sd || r.sd === S.sd; }).forEach(function (r) { if (wyear(r, k) >= 1) c++; });
+      return '<div class="wm"><h3>' + t[1] + '<small>관심 이상 ' + c + '곳</small></h3><div class="mapbox"><svg id="w' + k + '"></svg></div></div>';
+    }).join('');
+    [0, 1, 2].forEach(function (k) { svgMap($('w' + k), function (r) { var s0 = wyear(r, k); return s0 < 0 ? 'fx' : 'f' + s0; }); });
+  }
+
+  /* ── 지역 고르기 ── */
+  var SC = ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+  function drawList() {
+    if (!S.sd) {
+      $('sdlH').innerHTML = '시도별 <small>' + YT() + ' 최악 단계 · 시군구 수</small>';
+      var rows = SDS.map(function (sd) { var c = [0, 0, 0, 0, 0], n = 0; R.forEach(function (r) { if (r.sd !== sd) return; var s0 = stg(ymin(r, 0)[0]); if (s0 >= 0) { c[s0]++; n++; } });
+        return { sd: sd, c: c, n: n, sc: n ? (c[1] + 2 * c[2] + 3 * c[3] + 4 * c[4]) / n : 0 }; }).sort(function (a, b) { return b.sc - a.sc; });
+      $('sdl').className = 'sdl-b';
+      $('sdl').innerHTML = rows.map(function (x) { var hi = x.c[3] + x.c[4];
+        return '<button type="button" data-sd="' + x.sd + '" title="' + x.sd + ' · ' + SN.map(function (nm, i) { return nm + ' ' + x.c[i]; }).join(' · ') + '"><b>' + short(x.sd) + '</b><span class="sbar">' + x.c.map(function (v, i) { return v ? '<i style="width:' + (v / x.n * 100) + '%;background:' + SC[i] + '"></i>' : ''; }).join('') + '</span><em>' + (hi ? '경계↑ ' + hi : '–') + '</em></button>'; }).join('');
+    } else {
+      $('sdlH').innerHTML = '<button type="button" id="sdlBack">‹ 전국</button>' + short(S.sd) + ' 시군구 <small>' + YT() + ' 최저 IDI</small>';
+      var rs = R.filter(function (r) { return r.sd === S.sd; }).map(function (r) { return [r, ymin(r, 0)[0]]; }).sort(function (a, b) { return (a[1] === null ? 9 : a[1]) - (b[1] === null ? 9 : b[1]); });
+      $('sdl').className = 'sdl-b sg';
+      $('sdl').innerHTML = rs.map(function (x) { var v = x[1], s0 = stg(v), w = v === null ? 0 : Math.min(100, Math.max(4, -v / 3.5 * 100));
+        return '<button type="button" data-cd="' + x[0].code + '" class="' + (x[0].code === S.code ? 'on' : '') + '"><b>' + x[0].sgg + '</b><span class="vbar"><i style="width:' + w + '%;background:' + (s0 < 0 ? '#ddd' : SC[s0]) + '"></i></span><em>' + (v === null ? '–' : v.toFixed(2)) + '</em></button>'; }).join('');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var mm = e.target.closest('.sg [data-m]'); if (mm) { S.em = mm.getAttribute('data-m'); drawSoc(); return; } var dmc = e.target.closest('#dmgB [data-dm]'); if (dmc) { var v = dmc.getAttribute('data-dm'); S.dm = S.dm === v ? '' : v; drawDmg(); return; } if (e.target.closest('#dmgB .dmall')) { S.dm = ''; drawDmg(); return; } var sm = e.target.closest('.stp [data-sm]'); if (sm) { S.em = sm.getAttribute('data-sm'); drawSoc(); drawStrip(); return; }
+    var eg = e.target.closest('#emoMap [data-esd]'); if (eg) { var k = eg.getAttribute('data-esd'), full = SDS.filter(function (x) { return short(x) === k; })[0]; if (full) { S.sd = S.sd === full ? '' : full; S.code = ''; drawAll(); } return; }
+    var b = e.target.closest('#sdl [data-sd]'); if (b) { S.sd = b.getAttribute('data-sd'); S.code = ''; drawAll(); return; }
+    b = e.target.closest('#sdl [data-cd]'); if (b) { var c = b.getAttribute('data-cd'); S.code = S.code === c ? '' : c; drawAll(); return; }
+    if (e.target.closest('#sdlBack')) { S.sd = ''; S.code = ''; drawAll(); }
+  });
+  function fillSel() {
+    $('sdSel').innerHTML = '<option value="">전국</option>' + SDS.map(function (sd) { return '<option value="' + sd + '"' + (sd === S.sd ? ' selected' : '') + '>' + short(sd) + '</option>'; }).join('');
+    $('sgSel').disabled = !S.sd;
+    $('sgSel').innerHTML = (S.sd ? '<option value="">전체</option>' : '<option value="">시군구</option>') + R.filter(function (r) { return r.sd === S.sd; }).map(function (r) { return '<option value="' + r.code + '"' + (r.code === S.code ? ' selected' : '') + '>' + r.sgg + '</option>'; }).join('');
+  }
+
+  function drawResp() { var on = S.y <= '2023' && S.y1 >= '2022' && (!S.sd || /광주|전라남도|전남/.test(S.sd)); $('respRow').hidden = !on; }
+  var ST2 = window.STAT || null, DM2 = window.DAMSTAT || null, EM2 = window.EMER ? (Array.isArray(window.EMER) ? window.EMER : window.EMER.r) : [], W2 = window.DASH.W || {}, SX2 = window.DASH.SX;
+  var STSP = {}; (function () { var sp = E.st && E.st.sp; if (!sp) return; var d0 = Date.parse(E.st.d0 + 'T00:00:00Z');
+    Object.keys(sp).forEach(function (c) { var o = {}; sp[c].split(';').forEach(function (t) { if (!t) return; var q = t.split(':'); if (+q[1] < 80) return; var m = new Date(d0 + (+q[0]) * 864e5).toISOString().slice(0, 7); o[m] = (o[m] || 0) + 1; }); STSP[c] = o; }); })();
+  function pct20(sc, k, i) { var a = []; sc.forEach(function (r) { var v = r.v[k][i]; if (v !== null) a.push(v); }); if (!a.length) return null; a.sort(function (x, y) { return x - y; }); return a[Math.floor(a.length * 0.2)]; }
+  function drawStrip() {
+    var ms = YI(); if (ms.length > 36) ms = ms.slice(-36); var sc = scope(), n = ms.length, one = sc.length === 1;
+    var sdS = S.code ? short(BY[S.code].sd) : S.sd ? short(S.sd) : null;
+    $('stripS').textContent = '';
+    if (!S.sd && !S.code) { $('strip').innerHTML = '<div class="stp-na">시도나 시군구를 고르면 우리 지표와 실제 상황을 비교해 볼 수 있습니다</div>'; return; }
+    function row(lab, sub, f) { return '<div class="rl">' + lab + (sub ? '<small>' + sub + '</small>' : '') + '</div>' + ms.map(function (i) { return f(i).replace('<div class="c', '<div data-sm="' + M[i] + '" class="c' + (M[i] === S.em ? ' msel' : '')); }).join(''); }
+    function stCell(s, t, tip) { return s < 0 ? '<div class="c na" title="' + tip + ' · 자료 없음"></div>' : '<div class="c b' + s + '" title="' + tip + '">' + (s > 0 ? (t || SN[s].charAt(0)) : '') + '</div>'; }
+    var h = '<div class="stp" style="grid-template-columns:96px repeat(' + n + ',minmax(0,1fr))"><span></span>' + ms.map(function (i, j) { var m = M[i]; return '<span class="hh">' + (j === 0 || m.slice(5) === '01' ? "'" + m.slice(2, 4) + '.' + (+m.slice(5)) : +m.slice(5)) + '</span>'; }).join('');
+    h += '<div class="gl" style="color:#2f5fb3">우리 지표</div>';
+    h += row('통합가뭄지수', one ? 'IDI' : 'IDI · 건조한 20% 지역', function (i) { var v = one ? sc[0].v[0][i] : pct20(sc, 0, i); return stCell(stg(v), '', M[i] + ' 통합 ' + (v === null ? '–' : v.toFixed(2))); });
+    h += row('수문 가뭄', 'SRSI-H', function (i) { var v = one ? sc[0].v[4][i] : pct20(sc, 4, i); return stCell(stg(v), '', M[i] + ' 수문 ' + (v === null ? '–' : v.toFixed(2))); });
+    h += row('초단기 가뭄', '확률 80%↑ 일수', function (i) { var m = M[i], c = 0, mx = 0; sc.forEach(function (r) { var q = (STSP[r.code] || {})[m] || 0; if (q > mx) mx = q; }); c = mx; return c ? '<div class="c b4" title="' + m + ' 초단기 80%↑ 최대 ' + c + '일">' + c + '</div>' : '<div class="c b0" title="' + m + '"></div>'; });
+    h += row('체감가뭄지수', sdS ? sdS + ' · PDI' : '시도 중 최고 · PDI', function (i) { var pi = P.months.indexOf(M[i]); if (pi < 0) return '<div class="c na" title="' + M[i] + ' 체감가뭄은 2020년부터"></div>';
+      var sds = sdS ? [sdS] : P.sido, best = null; sds.forEach(function (s) { var v = (P.pdi[s] || [])[pi]; if (v === undefined || v === -999 || v === null) v = 0; var rk = v === -1 ? 4.5 : v; if (best === null || rk > best[0]) best = [rk, v]; });
+      var v = best ? best[1] : 0, cls = v === -1 ? 'bm' : v === 1 ? 'bp' : v >= 2 ? 'b' + (v - 1) : 'b0', t = v === -1 ? '저' : v === 1 ? '선' : v >= 2 ? SN[v - 1].charAt(0) : '';
+      return '<div class="c ' + cls + '" title="' + M[i] + ' 체감 ' + (P.levels[String(v)] || '정상') + '">' + t + '</div>'; });
+    h += '<div class="sep" style="background:#c8352b"></div><div class="gl" style="color:#c8352b">실제</div>';
+    h += row('정부 생활·공업용수', '예·경보', function (i) { var m = -1; sc.forEach(function (r) { var c = wst(r, 2, i); if (c > m) m = c; }); return stCell(m, '', M[i] + ' 생활·공업용수 ' + (m < 0 ? '' : SN[m])); });
+    h += row('정부 농업용수', '예·경보', function (i) { var m = -1; sc.forEach(function (r) { var c = wst(r, 1, i); if (c > m) m = c; }); return stCell(m, '', M[i] + ' 농업용수 ' + (m < 0 ? '' : SN[m])); });
+    var EVT = {
+      '광주전남': { re: /광주|전라남도|전남/, src: '현장 담당자·전문가 조사, 관계부처 회의자료', m: {
+        '2022-06': [['징후', '6개월 강수 부족으로 기상가뭄 예·경보 발령 — 전문가 8명 모두 7월 이전을 첫 징후로 봄']],
+        '2022-07': [['징후', '전문가가 본 첫 징후 시기(7월 이전)'], ['대응', '평림댐·수양제 용수 공급 조정과 대체공급 시작']],
+        '2022-08': [['대응', '주암·수어·평림댐 중심 공급 효율 개선, 용수 감량·절수 캠페인']],
+        '2022-09': [['대응', '대체공급·용수감량·물 절약 병행']],
+        '2022-10': [['인식', '현장 담당자 69명이 징후를 알아챈 대표 시점 — 전문가보다 약 3개월 늦음'], ['대응', '댐 공급 조정·절수 캠페인 지속']],
+        '2022-11': [['TF', '관계부처 합동 가뭄대책 TF 점검회의 시작(2023.3까지 38회)'], ['대응', '신안·완도 도서지역 급수, 농업용수 선제 확보']],
+        '2022-12': [['TF', 'TF 점검회의 지속'], ['대응', '광주 비상대체수원(동복댐·영산강·관정) 대책 부상']],
+        '2023-01': [['응급', '광주 영산강 취수→용연정수장, 완도 도서 철부선·급수차 운반급수']],
+        '2023-02': [['응급', '여수·광양 산단 공장 정비 일정 조정, 운반급수 지속'], ['TF', '국정현안관계장관회의 「남부지방 가뭄대책」 점검']],
+        '2023-03': [['대책', '3.31 관계부처 합동 가뭄 종합대책 마련'], ['응급', '생활·공업용수·도서지역 대책 병행']] } },
+      '강릉': { re: /강원/, sgg: '강릉시', src: '주간 생활·공업용수 가뭄 현황 및 전망', m: {
+        '2025-06': [['징후', '주간 가뭄 예·경보에서 오봉저수지 공급지역 가뭄 단계 진입 가능성 제시'], ['대응', '물 절약 언론 홍보·시민 캠페인, 농업용수 격일급수']],
+        '2025-07': [['대응', '오봉저수지 저수율 하락 지속(7.23~), 농업용수 간단급수·유출지하수 활용']],
+        '2025-08': [['응급', '8.20 제한급수(50%), 8.30 재난사태 선포, 8.31 농업용수 공급 중단 — 하순부터 심각 단계'], ['대응', '농업용수 대체취수, 남대천·유출지하수 활용']],
+        '2025-09': [['응급', '9.12 오봉저수지 저수율 역대 최저 11.5%, 계량기·배수지·정수지 밸브 조절'], ['회복', '9월 중순 이후 강우와 대책 효과로 저수율 회복']],
+        '2025-10': [['회복', '경계로 하향 후 정상 단계로 회복']] } } };
+    var ECOL = { '징후': '#7fa7d6', '대응': '#d9902f', '인식': '#4f86c6', 'TF': '#1e3252', '응급': '#a63a24', '대책': '#5f8a4a', '회복': '#70ad47' };
+    var evKey = null, sdName = S.code ? BY[S.code].sd : S.sd;
+    Object.keys(EVT).forEach(function (k) { var e = EVT[k]; if (sdName && !e.re.test(sdName)) return; if (S.code && e.sgg && BY[S.code].sgg !== e.sgg) return; if (ms.some(function (i) { return e.m[M[i]]; })) evKey = evKey || k; });
+    var EV = evKey ? EVT[evKey] : null;
+    h += row('현장 대응 기록', EV ? (evKey === '강릉' ? '강릉 2025' : '광주·전남 2022~23') : '기록된 사례 없음', function (i) { var a = EV && EV.m[M[i]]; if (!a) return '<div class="c na" title="' + M[i] + ' · 현장 대응 기록 자료 없음"></div>';
+      var tip = M[i] + '\n' + a.map(function (x) { return '[' + x[0] + '] ' + x[1]; }).join('\n') + '\n출처: ' + EV.src;
+      return '<div class="c" style="background:' + ECOL[a[0][0]] + '" title="' + tip.replace(/"/g, '&quot;') + '">' + a[0][0] + (a.length > 1 ? '+' : '') + '</div>'; });
+    h += '</div><div class="slg">' + SN.map(function (t, i) { return '<span><i style="background:' + (i ? SC[i] : '#eee8e1') + '"></i>' + t + '</span>'; }).join('') + '<span><i style="background:repeating-linear-gradient(45deg,#f3efe9 0 3px,#ddd3c6 3px 6px)"></i>자료 없음</span>' + (evKey ? '<span style="margin-left:8px"><b>현장 대응 기록</b></span>' + Object.keys(ECOL).filter(function (t) { return Object.keys(EVT[evKey].m).some(function (m) { return EVT[evKey].m[m].some(function (x) { return x[0] === t; }); }); }).map(function (t) { return '<span><i style="background:' + ECOL[t] + '"></i>' + t + '</span>'; }).join('') + '<span>(칸에 마우스를 올리면 내용)</span>' : '') + '</div>';
+    $('strip').innerHTML = h;
+  }
+  function drawDmg() {
+    var DG = window.DMG, sdD = S.code ? short(BY[S.code].sd) : S.sd ? short(S.sd) : null, sgD = S.code ? BY[S.code].sgg : null;
+    $('dmgS').textContent = '출처 : 국가가뭄정보통계집';
+    if (!DG) { $('dmgB').innerHTML = ''; return; }
+    var ms = YI(); if (ms.length > 36) ms = ms.slice(-36);
+    var m0 = M[ms[0]], m1 = M[ms[ms.length - 1]];
+    var rs = DG.r.filter(function (x) { if (sdD && x[0] !== sdD) return false; if (sgD && x[1] !== sgD) return false; return true; });
+    function mEnd(m) { return m + '-31'; }
+    function active(x, m) { var y = m.slice(0, 4);
+      if (!x[4]) return x[9] === y && (x[3] === '논' || x[3] === '밭') && false;
+      var en = x[5] && x[5] !== 'ING' ? x[5] : x[9] + '-12-31'; return x[4] <= mEnd(m) && en >= m + '-01'; }
+    function covered(m) { return DG.years.indexOf(m.slice(0, 4)) >= 0; }
+    var KR = [['생활용수 급수 피해', '제한·운반급수 중인 인구', function (x) { return x[3] === '보급' || x[3] === '미보급'; }, '명'],
+              ['논 물마름', '발생 면적', function (x) { return x[3] === '논'; }, 'ha'],
+              ['밭 시듦', '발생 면적', function (x) { return x[3] === '밭'; }, 'ha']];
+    var h = '<div class="stp" style="grid-template-columns:96px repeat(' + ms.length + ',minmax(0,1fr))"><span></span>' + ms.map(function (i, j) { var m = M[i]; return '<span class="hh">' + (j === 0 || m.slice(5) === '01' ? "'" + m.slice(2, 4) + '.' + (+m.slice(5)) : +m.slice(5)) + '</span>'; }).join('');
+    KR.forEach(function (k) {
+      h += '<div class="rl">' + k[0] + '<small>' + k[1] + '</small></div>';
+      ms.forEach(function (i) { var m = M[i];
+        if (!covered(m)) { h += '<div class="c na" title="' + m + ' · 통계집 자료 없음 (2018, 2020~2024년)"></div>'; return; }
+        var a = rs.filter(function (x) { return k[2](x) && active(x, m); }), v = 0;
+        a.forEach(function (x) { if (x[7]) v += x[7]; });
+        if (!a.length) { h += '<div class="c na' + (m === S.dm ? ' msel' : '') + '" data-dm="' + m + '" title="' + m + ' · 자료 없음"></div>'; return; }
+        var sg = {}; a.forEach(function (x) { sg[x[1]] = (sg[x[1]] || 0) + (x[7] || 0); });
+        var top = Object.keys(sg).sort(function (p, q) { return sg[q] - sg[p]; }).slice(0, 5).map(function (n) { return n + ' ' + Math.round(sg[n]).toLocaleString() + k[3]; }).join(', ');
+        var tip = m + ' · ' + k[0] + ' ' + Math.round(v).toLocaleString() + k[3] + ' (' + a.length + '건)\n' + top;
+        var unitBig = k[3] === '명' ? 1000 : 100;
+        var bg = v >= unitBig * 10 ? '#8e2a1e' : v >= unitBig ? '#c8352b' : '#f2b4a8', fc = v >= unitBig ? '#fff' : '#5a2a22';
+        var txt = v >= 10000 ? Math.round(v / 1000) + '천' : v >= 1000 ? (Math.round(v / 100) / 10) + '천' : Math.round(v);
+        h += '<div class="c' + (m === S.dm ? ' msel' : '') + '" data-dm="' + m + '" style="background:' + bg + ';color:' + fc + '" title="' + tip + '">' + (v ? txt : '●') + '</div>'; });
+    });
+    h += '</div><div class="slg"><span><i style="background:#f2b4a8"></i>피해 있음</span><span><i style="background:#c8352b"></i>1천명·100ha 이상</span><span><i style="background:#8e2a1e"></i>1만명·1,000ha 이상</span><span><i style="background:repeating-linear-gradient(45deg,#f3efe9 0 3px,#ddd3c6 3px 6px)"></i>자료 없음</span></div>';
+    // 기록 목록
+    if (S.dm && (S.dm < m0 || S.dm > m1)) S.dm = '';
+    var lo = S.dm || m0, hi = S.dm || m1;
+    var list = rs.filter(function (x) { var st = x[4] || (x[9] + '-01-01'), en = x[5] && x[5] !== 'ING' ? x[5] : x[9] + '-12-31'; return st <= mEnd(hi) && en >= lo + '-01'; })
+      .sort(function (p, q) { return (q[7] || 0) - (p[7] || 0); });
+    var KN = { '보급': '생활용수(상수도)', '미보급': '생활용수(마을상수도 등)', '논': '논 물마름', '밭': '밭 시듦' };
+    if (list.length) {
+      h += '<div class="dml2"><div class="dmh">' + (S.dm ? S.dm.replace('-', '년 ') + '월 ' : '') + '피해 기록 ' + list.length + '건' + (S.dm ? '<button type="button" class="dmall">전체 기간 보기</button>' : '') + '</div><table class="dmt"><tr><th>지역</th><th>구분</th><th>기간</th><th>유형 · 내용</th><th>규모</th></tr>' +
+        list.slice(0, 60).map(function (x) { var u = x[3] === '논' || x[3] === '밭' ? 'ha' : '명';
+          return '<tr><td>' + (sgD ? '' : (sdD ? '' : x[0] + ' ')) + '<b>' + x[1] + '</b>' + (x[2] ? ' ' + x[2] : '') + '</td><td>' + KN[x[3]] + '</td><td>' + (x[4] ? x[4].replace(/-/g, '.') + ' ~ ' + (x[5] === 'ING' ? '진행중' : x[5] ? x[5].replace(/-/g, '.') : '<span class="na">종료일 미기재</span>') : x[9] + '년 (기간 미기재)') + '</td><td>' + [x[6], x[8]].filter(Boolean).join(' · ') + '</td><td>' + (x[7] ? '<b>' + Math.round(x[7]).toLocaleString() + '</b>' + u : '–') + '</td></tr>'; }).join('') + '</table>' + (list.length > 60 ? '<div class="dm-note">상위 60건만 표시</div>' : '') + '</div>';
+    } else h += (S.dm ? '<div class="dml2"><div class="dmh">' + S.dm.replace('-', '년 ') + '월 피해 기록 0건 <button type="button" class="dmall">전체 기간 보기</button></div></div>' : '') + '<div class="dm-na" style="margin-top:10px">' + (ms.some(function (i) { return covered(M[i]); }) ? '이 기간·지역의 피해 기록이 없습니다' : YT() + '은 통계 자료가 없습니다 · 국가가뭄정보통계집 2018, 2020~2024년') + '</div>';
+    $('dmgB').innerHTML = h;
+  }
+  function drawAll() { $('ptitle').innerHTML = '<b>과거 가뭄 사례</b><span>' + YT() + ' · ' + scName() + '</span><em>실측가뭄 연구단 · 통합가뭄지수(IDI) 기준</em>'; fillSel(); drawPick(); drawMap(); drawList(); drawCase(); drawCmp(); drawImpact(); drawDetail(); drawSoc(); drawStrip(); drawDmg(); drawWarn(); drawResp(); }
+
+  $('sdSel').onchange = function () { S.sd = this.value; S.code = ''; drawAll(); };
+  $('sgSel').onchange = function () { S.code = this.value; drawAll(); };
+  $('years').onclick = function (e) { var b = e.target.closest('[data-y]'); if (!b) return; var y = b.getAttribute('data-y');
+    if (e.shiftKey) { var lo = y < S.y ? y : S.y, hi = y > S.y1 ? y : y < S.y ? S.y1 : y; S.y = lo; S.y1 = hi; } else { S.y = S.y1 = y; }
+    S.keep = 1; drawAll(); };
+  document.addEventListener('click', function (e) { var b = e.target.closest('.span-b'); if (!b) return; S.y = b.getAttribute('data-a'); S.y1 = b.getAttribute('data-b'); drawAll(); });
+  $('tlPrev').onclick = function () { S.t0 = Math.max(0, S.t0 - 10); S.keep = 1; drawPick(); };
+  $('tlNext').onclick = function () { S.t0 = Math.min(YEARS.length - WN, S.t0 + 10); S.keep = 1; drawPick(); };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('#tabs [data-k]'); if (t) { S.k = +t.getAttribute('data-k'); drawCmp(); return; }
+    var p = e.target.closest('#map path.rg[data-c]'); if (p) { var r = BY[p.getAttribute('data-c')];
+      if (S.sd !== r.sd) { S.sd = r.sd; S.code = ''; } else S.code = S.code === r.code ? '' : r.code; drawAll(); }
+  });
+  var tip = $('tip');
+  document.addEventListener('mousemove', function (e) {
+    var p = e.target.closest && e.target.closest('path.rg[data-c]'); if (!p) { tip.hidden = true; return; }
+    var r = BY[p.getAttribute('data-c')], wk = p.closest('svg[id^="w"]'), txt;
+    if (wk) { var k = +wk.id.slice(1), s0 = wyear(r, k); txt = r.sgg + ' · ' + WT[k][1] + ' ' + (s0 < 0 ? '자료 없음' : SN[s0]); }
+    else { var q = ymin(r, 0), v = q[0]; txt = short(r.sd) + ' ' + r.sgg + ' · ' + YT() + ' 최저 ' + (v === null ? '자료 없음' : v.toFixed(2) + ' ' + SN[stg(v)] + ' (' + (+M[q[1]].slice(5)) + '월)') + ' · 누르면 선택'; }
+    tip.textContent = txt; tip.hidden = false; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+  });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawCmp(); drawTrend(); }, 150); });
+  drawAll();
+})();
+</script>
+<script>(function(){ function fx(q){ if(!q||q.getAttribute('data-li')) return; q.setAttribute('data-li','1');
+  q.innerHTML=q.innerHTML.split(/(<table[\s\S]*?<\/table>)/).map(function(seg){ if(seg.indexOf('<table')===0) return seg;
+    return seg.split(/<br\s*\/?>/).map(function(x){ return /^\s*·/.test(x)?'<span class="li">'+x.replace(/^\s*·\s*/,'')+'</span>':x; }).join(''); }).join(''); }
+  function on(e){ var m=e.target.closest&&e.target.closest('.qm'); if(m) fx(m.querySelector('.qt')); }
+  document.addEventListener('mouseover',on,true); document.addEventListener('focusin',on,true); })();</script>
+</body>
+</html>

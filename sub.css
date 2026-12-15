@@ -1,0 +1,289 @@
+/* 하위 페이지 공통 (메인과 같은 틀) — 연구단 소개부터 */
+body.sub .sub-hero{position:relative;height:190px;color:#fff;background:#5c3f26 url(img/hero6.jpg) 30% 45%/max(115%,1460px) auto no-repeat;overflow:hidden}
+body.sub .sub-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,24,14,.6) 0%,rgba(35,24,14,.3) 60%,rgba(35,24,14,.15) 100%),rgba(60,44,30,.25)}
+body.sub .sub-hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px}
+body.sub .crumb{margin:0;font-size:13px;opacity:.85}
+body.sub .crumb span{margin:0 6px}
+body.sub .sub-hero h1{margin:0;font-size:38px;font-weight:700;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+body.sub .sub-lead{margin:0;font-size:15px;opacity:.92}
+
+/* 연구단 소개 */
+.ab-intro p{margin:0;font-size:16px;line-height:1.75;color:#2c3a44;max-width:960px}
+.ab-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(60,40,20,.06);font-size:14.5px}
+.ab-tbl th{background:#f6efe5;color:#5c3f26;font-weight:600;text-align:left;padding:11px 18px}
+.ab-tbl td{padding:10px 18px;border-top:1px solid #eef0f1;color:#2c3a44}
+.ab-tbl td b{font-weight:700}
+.ab-note{margin:8px 0 0;font-size:13px;color:#5f6c75}
+body.sub .h2-card{cursor:pointer}
+body.sub .sub-hero{height:150px}
+body.sub .sub-hero h1{font-size:34px}
+.ab-intro p{font-size:15px;line-height:1.65}
+.ab-tbl th{padding:9px 18px}.ab-tbl td{padding:8px 18px}
+/* 연구 구성 (기술 1~5) */
+.tks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tk{background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(60,40,20,.06);padding:18px 18px 16px;border-top:4px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.tk em{align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.tk h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:700;color:#12202a;min-height:45px}
+.tk ul{list-style:none;margin:4px 0 0;padding:10px 0 0;border-top:1px solid #eef0f1;display:flex;flex-direction:column;gap:7px}
+.tk li{display:flex;flex-direction:column;font-size:13px;line-height:1.4}
+.tk li b{color:var(--c);font-size:14px}
+.tk li span{color:#5f6c75}
+.ndis{margin-top:14px;display:flex;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 4px 14px rgba(60,40,20,.06);border-left:4px solid #c0675c}
+.ndis em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#c0675c;border-radius:999px;padding:2px 10px}
+.ndis p{margin:0;font-size:14px;color:#2c3a44}.ndis b{color:#a04f45;margin-right:6px}
+.ab-orgs .wrap{gap:22px;flex-wrap:wrap}
+.ab-orgs b{font-size:13px;font-weight:600;color:#43535f}
+/* 연구 추진체계 — 기술 간 연계 흐름 */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1.15fr) 92px minmax(0,1fr) 92px minmax(0,1.15fr);align-items:stretch}
+.flow .tk h3{min-height:0}
+.fl-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.fl-ar span{font-size:11.5px;line-height:1.35;color:#5f6c75}
+.fl-ar i{position:relative;width:70px;height:2px;background:#b9a58f}
+.fl-ar i::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid #b9a58f;border-right:0}
+.fl-up{position:relative;height:40px;margin:2px 0;display:flex;align-items:center;justify-content:center}
+.fl-up::before{content:"";position:absolute;left:10%;right:10%;top:0;height:20px;border:2px dashed #c9b8a4;border-top:0;border-radius:0 0 12px 12px}
+.fl-up span{position:relative;top:9px;background:#f4f6f7;padding:0 12px;font-size:11.5px;color:#6a4a9e;font-weight:600}
+.fl-bottom{display:grid;grid-template-columns:minmax(0,1.4fr) 150px minmax(0,1fr);align-items:stretch}
+.tk5{background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(60,40,20,.06);border-left:4px solid var(--c);padding:12px 18px;display:flex;flex-direction:column;gap:4px}
+.tk5 em{align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.tk5 b{font-size:15px;color:#12202a}
+.tk5 span{font-size:13px;color:#5f6c75}.tk5 strong{color:var(--c)}
+.fl-ar2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.fl-ar2 span{font-size:11.5px;color:#a04f45;text-align:center}
+.fl-ar2 i{position:relative;width:120px;height:2px;background:#d9a49c}
+.fl-ar2 i::before,.fl-ar2 i::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.fl-ar2 i::after{right:-2px;border-left:9px solid #d9a49c;border-right:0}
+.fl-ar2 i::before{left:-2px;border-right:9px solid #d9a49c;border-left:0}
+/* ===== 연구 추진체계 v2 — 단계 흐름 + 기반(기술5) + NDIS ===== */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:2px;background:linear-gradient(90deg,#8b7462,#4f7fb8,#b98a2e,#5f8a4a);opacity:.55}
+.st{display:flex;flex-direction:column;gap:14px}
+.st-node{position:relative;display:flex;justify-content:center;height:36px}
+.st-node i{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #f4f6f7}
+.st-flow{position:absolute;z-index:1;left:calc(50% + 9px + 50%);transform:translateX(-50%);top:6px;font-size:11.5px;font-weight:600;color:#5c4a3a;background:#f4f6f7;padding:2px 10px;border:1px solid #e1d6c8;border-radius:999px;white-space:nowrap}
+.st-flow::after{content:" →"}
+.st-card{flex:1;background:var(--bg);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.st-card em{align-self:flex-start;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--c)}
+.st-card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:#12202a}
+.st-card ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.st-card li{font-size:13px;color:#4a5761;background:#fff;border-radius:8px;padding:6px 10px;display:flex;gap:8px;align-items:baseline}
+.st-card li b{color:var(--c);font-size:13.5px;flex:none}
+.base{display:grid;grid-template-columns:minmax(0,1fr) 56px 300px;gap:0;align-items:stretch;margin-top:18px}
+.base-bar{position:relative;background:#f1ecf7;border-radius:16px;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.base-bar::before{content:"";position:absolute;left:12.5%;right:12.5%;top:-18px;height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(33.33% - 1px),#c6b5dc calc(33.33% - 1px) 33.33%);border-left:2px solid #c6b5dc;border-right:2px solid #c6b5dc;opacity:.9}
+.base-bar em,.base-ndis em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:3px 11px}
+.base-bar em{background:#6a4a9e}
+.base-bar b{font-size:16px;color:#12202a}
+.base-bar span{font-size:13px;color:#5f6c75}.base-bar strong{color:#6a4a9e}.base-bar i{font-style:normal;margin:0 4px;color:#b7a9c9}
+.base-ar{position:relative}
+.base-ar::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#d9a49c}
+.base-ar::after{content:"";position:absolute;right:4px;top:calc(50% - 6px);border:7px solid transparent;border-left:10px solid #d9a49c;border-right:0}
+.base-ndis{background:#f8ebe8;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.base-ndis em{align-self:flex-start;background:#c0675c}
+.base-ndis b{font-size:16px;color:#12202a;margin-top:2px}
+.base-ndis span{font-size:13px;color:#a04f45}
+.st-node i{width:auto;height:30px;border-radius:999px;padding:0 14px;font-size:13px;margin-top:3px}
+.steps::before{top:18px}
+.st-flow{top:5px}
+.links{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;height:30px}
+.links i{justify-self:center;width:2px;background:repeating-linear-gradient(180deg,#c6b5dc 0 4px,transparent 4px 8px)}
+.links span{position:absolute;left:50%;top:7px;transform:translateX(-50%);font-size:11.5px;font-weight:600;color:#6a4a9e;background:#f4f6f7;padding:0 12px}
+.base{grid-template-columns:minmax(0,1fr) 56px minmax(0,.42fr);margin-top:0}
+.base-bar::before{display:none}
+.base{display:block;position:relative}
+.base-bar{min-height:104px;padding-right:420px;box-sizing:border-box}
+.base-ar{position:absolute;right:330px;top:0;bottom:0;width:60px}
+.base-ndis{position:absolute;right:12px;top:12px;bottom:12px;width:316px;box-sizing:border-box;padding:10px 18px}
+/* 카드 안 기관 연계 */
+.st-card ul{gap:0}
+.st-card li{margin:0}
+.st-card li+li:not(.ln){margin-top:6px}
+.st-card li.ln+li{margin-top:0}
+.st-card li.ln{background:none;padding:3px 0;justify-content:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--c);position:relative}
+.st-card li.ln i{font-style:normal;font-size:14px;line-height:1}
+/* 연구 추진체계도 (SVG) */
+.plan{display:block;width:100%;height:auto;font-family:inherit}
+.plan .pt{font-size:14px;font-weight:700;fill:#fff}
+.plan .pg{font-weight:800}
+.plan .bn{font-size:16px;font-weight:700}
+.plan .br{font-size:12.5px;fill:#4a5761}
+.plan .lb{font-size:11.5px;font-weight:600;paint-order:stroke;stroke:#f6f7f8;stroke-width:4px}
+.plan .sd{font-size:11.5px;fill:#6b5a46}
+.plan .cn{font-size:19px;font-weight:800;fill:#fff}
+.plan .cs{font-size:12px;fill:#fff;opacity:.92}
+.plan .tsk{font-size:12.5px;font-weight:600;fill:#8a3f36}
+/* ===== 화살표 다듬기 2026-11-23 19:30 ===== */
+/* 윗줄: 선 끝마다 화살촉 */
+.steps::before{height:2.5px;opacity:.7}
+.st-head{position:absolute;z-index:1;top:12px;left:calc(150% + 18px - 52px);width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--c)}
+.st-flow::after{content:""}
+.st-flow{border-color:color-mix(in srgb,var(--c) 35%,#fff);color:var(--c);font-weight:700}
+/* 카드 안 연계: 아이콘 화살표 */
+.st-card li.ln{padding:4px 0;font-size:12px}
+.st-card li.ln svg{width:16px;height:16px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 기술5로 내려가는 선: 색 + 아래 화살촉 */
+.links{height:34px}
+.links i{position:relative;width:2px;background:var(--c);opacity:.75}
+.links i::after{content:"";position:absolute;left:-5px;bottom:-1px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--c)}
+.links span{top:9px;color:#6a4a9e;border-radius:999px;border:1px solid #d9cdea;padding:1px 12px}
+/* 기술5 ↔ NDIS: 굵은 양방향 */
+.base-ar::before{left:6px;right:6px;height:3px;background:#c0675c;opacity:.8}
+.base-ar::after{right:0;border-left-color:#c0675c;top:calc(50% - 7px);border-width:8px 0 8px 12px;border-style:solid;border-color:transparent transparent transparent #c0675c}
+.base-ar span{position:absolute;left:50%;top:calc(50% - 26px);transform:translateX(-50%);font-size:11px;font-weight:700;color:#c0675c;white-space:nowrap}
+.base-ar{width:90px;right:330px}
+.base-bar{padding-right:450px}
+/* 카드 안 기관명 크게 2026-11-23 19:28 */
+.st-card li{align-items:center;padding:7px 12px}
+.st-card li b{font-size:16px;font-weight:800}
+/* 기술5 기관도 칸으로 2026-11-23 19:30 */
+.base-bar{gap:16px}
+.b5{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:10px}
+.b5 li{background:#fff;border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:#4a5761}
+.b5 li b{color:#6a4a9e;font-size:16px;font-weight:800}
+.b5 li.ln{background:none;padding:0 2px;font-size:12px;font-weight:600;color:#6a4a9e;gap:4px}
+.b5 li.ln svg{width:18px;height:18px;fill:none;stroke:#6a4a9e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.base-ndis b{font-size:16px}
+/* 기관 칸 크게 2026-11-23 19:35 */
+.st-card li{padding:12px 14px;font-size:14px;border-radius:10px}
+.st-card li b{font-size:17.5px}
+.st-card li+li:not(.ln){margin-top:8px}
+.st-card li.ln{padding:6px 0}
+.b5 li{padding:11px 14px;font-size:14px;border-radius:10px}
+.b5 li b{font-size:17.5px}
+/* 기술5 와 NDIS 분리 2026-11-23 19:37 */
+.links{height:46px}
+.links i{height:20px;align-self:start}
+.links i::after{display:none}
+.links .bus{position:absolute;left:12.5%;right:12.5%;top:20px;height:2px;background:#c6b5dc}
+.links .drop{position:absolute;left:36%;top:20px;width:2px;height:24px;background:#6a4a9e}
+.links .drop::after{content:"";position:absolute;left:-5px;bottom:-2px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #6a4a9e}
+.links span{top:8px;left:36%;transform:translateX(12px)}
+.base{display:grid;grid-template-columns:minmax(0,1fr) 110px 330px;position:static}
+.base-bar{padding-right:22px;min-height:0}
+.base-ar{position:relative;right:auto;width:auto}
+.base-ndis{position:static;width:auto;background:#fff;border:2px dashed #d9a49c;padding:14px 20px}
+.base-ndis b{font-size:16px}
+/* 연결선 이어지게 + 안쪽 글자 크게 2026-11-23 19:40 */
+.links .bus{left:calc((100% - 54px) / 8);right:calc((100% - 54px) / 8)}
+.links i{height:21px}
+.links span{top:25px;left:36%;transform:none;margin-left:12px;background:none;border:0;padding:0;font-size:12.5px}
+.links .drop{left:36%}
+.st-node i{font-size:14.5px;height:32px;padding:0 16px}
+.st-flow{font-size:13px;padding:3px 12px;top:4px}
+.st-card{padding:18px 20px;gap:10px}
+.st-card h3{font-size:18px;line-height:1.4}
+.st-card li{font-size:15px}
+.st-card li.ln{font-size:13px;padding:5px 0}
+.base-bar b{font-size:18px}
+.b5 li{font-size:15px}
+.b5 li.ln{font-size:13px}
+.base-ar span{font-size:12.5px}
+.base-ndis b{font-size:18px}
+.base-ndis span{font-size:14px}
+.base-bar em,.base-ndis em{font-size:13px}
+.h2-main{gap:16px}
+/* 윗줄 화살촉을 다음 기술 배지 바로 앞에 붙임 2026-11-23 20:00 */
+.st-head{display:none}
+.st+.st .st-node i::before{content:"";position:absolute;left:-16px;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:11px solid var(--c)}
+/* 윗줄 선+화살촉을 한 몸으로 (배지 가운데 높이에 정확히) 2026-11-23 20:02 */
+.steps::before{display:none}
+.st+.st .st-node i::before{display:none}
+.st-node{align-items:center;height:36px}
+.st-node i{margin-top:0}
+.st:not(:last-child) .st-node::before{content:"";position:absolute;top:50%;height:2.5px;margin-top:-1.25px;left:calc(50% + 40px);width:calc(100% + 18px - 80px - 10px);background:var(--c);opacity:.75}
+.st:not(:last-child) .st-node::after{content:"";position:absolute;top:50%;margin-top:-6px;left:calc(150% + 18px - 40px - 11px);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:11px solid var(--c);opacity:.9}
+.st-flow{top:50%;transform:translate(-50%,-50%)}
+/* 기술5→NDIS 화살표 선·촉 가운데 정렬 2026-11-23 20:03 */
+.base-ar::before{top:50%;height:2.5px;margin-top:-1.25px;opacity:1}
+.base-ar::after{top:50%;margin-top:-6px;border-width:6px 0 6px 11px;border-style:solid;border-color:transparent transparent transparent #c0675c}
+.links .drop{width:2.5px;margin-left:-1.25px}
+.links .drop::after{left:-4.75px;border-left-width:6px;border-right-width:6px;border-top-width:11px}
+/* 카드 안 연계 아이콘: 글자랑 같은 높이·가운데 2026-11-23 20:03 */
+.st-card li.ln,.b5 li.ln{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1;font-size:13.5px}
+.st-card li.ln svg,.b5 li.ln svg{flex:none;width:20px;height:20px;stroke-width:2;display:block}
+/* 카드 사이 기관 연계 점선 2026-11-23 20:05 */
+.xlinks{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+.xlinks path{fill:none;stroke:#6b5a46;stroke-width:2;stroke-dasharray:4 3}
+.xlinks circle{fill:#6b5a46}
+.st:nth-child(4) .st-node::before,.st:nth-child(4) .st-node::after{display:none}
+/* 기관 눌러서 연계 보기 2026-11-23 20:08 */
+.h2-t .hint{order:3;font-size:12.5px;color:#8a7b6b;white-space:nowrap}
+[data-k]{cursor:pointer;transition:opacity .15s,box-shadow .15s,transform .15s;position:relative}
+[data-k]:hover{box-shadow:0 0 0 2px rgba(107,90,70,.35)}
+.k-on [data-k].k-dim{opacity:.28}
+[data-k].k-sel{box-shadow:0 0 0 2.5px #3a2818;transform:translateY(-1px)}
+[data-k].k-rel{box-shadow:0 0 0 2px #6b5a46}
+[data-k].k-rel[data-tip]:not([data-tip=""])::after{content:attr(data-tip);position:absolute;right:8px;top:-10px;background:#3a2818;color:#fff;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:5}
+.k-on .st-card li.ln{opacity:.35}
+.xlinks path{stroke:#6b5a46;opacity:.75}
+.xlinks path.on{stroke:#3a2818;stroke-width:2.5;opacity:1}
+.xlinks circle.on{fill:#3a2818}
+/* 같은 카드 안 연계 화살표는 선택 시 켜짐 · NDIS 선택 테두리 2026-11-23 20:12 */
+.k-on .st-card li.ln.ln-on,.k-on .b5 li.ln.ln-on{opacity:1}
+.k-on li.ln.ln-on{color:#3a2818}.k-on li.ln.ln-on svg{stroke:#3a2818}
+.base-ndis.k-sel{box-shadow:none;border:2.5px solid #3a2818;transform:none}
+.base-ndis.k-rel{box-shadow:none;border:2px solid #6b5a46}
+.base-ndis[data-tip]:not([data-tip=""])::after{right:12px;top:-12px}
+.b5 li.ln .who{margin-left:4px;font-size:11.5px;font-weight:700;color:#fff;background:#6a4a9e;border-radius:999px;padding:2px 8px}
+/* 기관 선택 시 고정 연결선(기술5로 모이는 선·데이터 연계)도 흐리게 2026-11-23 20:17 */
+.links,.base-ar{transition:opacity .15s}
+.k-on .links,.k-on .base-ar{opacity:.2}
+/* 기술5는 카드째 강조 2026-11-23 20:20 */
+.base-bar{position:relative;transition:box-shadow .15s}
+.b5-on .base-bar{box-shadow:0 0 0 2.5px #6a4a9e}
+.k-on.b5-on .links{opacity:1}
+.b5-on .base-bar[data-tip]:not([data-tip=""])::after{content:attr(data-tip);position:absolute;right:16px;top:-11px;background:#6a4a9e;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+/* 데이터 연계 화살촉이 NDIS 칸에 가려지지 않게 2026-11-23 20:19 */
+.base-ar{z-index:1}
+.base-ar::before{left:10px;right:20px}
+.base-ar::after{right:9px}
+/* 연계 없는 기술 카드는 통째로 흐리게 2026-11-23 20:21 */
+.st,.base-bar{transition:opacity .15s}
+.k-on .st.st-dim,.k-on .base-bar.st-dim{opacity:.3}
+.k-on .st.st-dim [data-k].k-dim,.k-on .base-bar.st-dim [data-k].k-dim{opacity:1}
+.k-on .st:has(+ .st.st-dim) .st-node::before,.k-on .st:has(+ .st.st-dim) .st-node::after,.k-on .st:has(+ .st.st-dim) .st-flow{opacity:.2}
+.xlinks path.on{stroke-width:2.5}
+/* 연구단 개요 글자 크게 2026-11-23 20:30 */
+.ab-intro p{font-size:17px;line-height:1.6;color:#12202a;font-weight:500}
+/* 연구 추진체계 제목 ↔ 기술 배지 줄 사이 넓힘 2026-11-23 20:32 */
+.steps{margin-top:18px}
+.steps{margin-top:36px}
+/* 제목도 같이 내림: 개요 ↔ 연구 추진체계 사이를 넓히고, 제목 ↔ 배지 줄은 원래대로 2026-11-23 20:34 */
+.steps{margin-top:6px}
+.ab-intro + section{margin-top:36px}
+.ab-intro + section{margin-top:18px}
+/* 개요 문장 한 줄 꽉 채우기 시험 (27px) 2026-11-23 20:35 — 되돌리려면 이 줄 삭제 */
+.ab-intro p{font-size:27px;line-height:1.4;white-space:nowrap}
+.ab-intro p{text-align:center}
+.ab-intro p{font-size:22px}
+.ab-intro p{max-width:none}
+/* 개요 문장: 큰따옴표 + 두 제목 사이 정가운데 2026-11-23 20:39 */
+.ab-intro .h2-t{margin-bottom:0}
+.ab-intro p{margin:0;padding:22px 0 4px;font-weight:600}
+.ab-intro + section{margin-top:22px}
+.ab-intro p::before{content:"\201C";margin-right:6px}
+.ab-intro p::after{content:"\201D";margin-left:6px}
+.ab-intro p::before,.ab-intro p::after{color:#9a5f27;font-size:1.35em;font-weight:800;line-height:0;vertical-align:-.12em}
+/* 한 화면에 다시 맞춤 2026-11-23 20:40 */
+body.sub .sub-hero{height:128px}
+body.sub .sub-hero h1{font-size:30px}
+.ab-intro p{padding:16px 0 0}
+.ab-intro + section{margin-top:16px}
+/* 기관을 눌러도 기술5로 모이는 화살표는 항상 켜둠 2026-11-23 20:42 */
+.k-on .links{opacity:1}
+/* 기술5 제목줄(배지+제목)은 항상 켜둠 2026-11-23 20:46 */
+.k-on .base-bar.st-dim{opacity:1}
+.k-on .base-bar.st-dim .b5{opacity:.3}
+/* 기술5 기관(ICUH·베이지안웍스)은 선 없이 항상 켜둠 2026-11-23 20:49 */
+.k-on .base-bar.st-dim .b5{opacity:1}
+.k-on .base-bar [data-k].k-dim{opacity:1}
+.k-on.t5-sel .links{opacity:.2}
+/* ===== 가뭄 정보 서비스 (대시보드·지도) 틀 2026-11-23 20:53 ===== */
+body.svc{background:#f4f6f7}
+body.svc .svc-main{max-width:1340px;margin:0 auto;padding:22px 20px 34px;flex:1;width:100%;box-sizing:border-box}
+body.svc .bar{background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 4px 14px rgba(60,40,20,.06);margin-bottom:16px}
+body.svc .card{border:0;border-radius:14px;box-shadow:0 4px 14px rgba(60,40,20,.06)}
+body.svc .card h2{font-size:17px}
+body.svc .kpi{border:0;border-radius:12px;box-shadow:0 4px 14px rgba(60,40,20,.06)}
+body.svc .tabs button.on{background:#7a5534;border-color:#7a5534}
+body.svc .pv-orgs{margin-top:auto}

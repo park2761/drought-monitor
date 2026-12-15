@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재난안전 공동연구 기술개발 — 실측기반 가뭄영향평가 및 대응기술 개발</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="common.css?v=1718">
+<link rel="stylesheet" href="home.css?v=1812">
+<style>
+
+.h2-stats .h2-asof{position:absolute;right:14px;top:-22px;margin:0;font-size:12px;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.45);font-weight:600}
+.h2-stats em.st{display:block;font-style:normal;font-size:11.5px;color:#7a6a5c;margin-top:2px;white-space:nowrap;letter-spacing:-.01em}
+.h2-stats em.st i{font-style:normal;font-weight:700}.h2-stats em.st i.up{color:#c8352b}.h2-stats em.st i.dn{color:#2f6fb5}
+.h2-stats b small{font-size:12px;font-weight:500;color:#7a6a5c;margin-left:2px}
+</style>
+</head>
+<body class="home2">
+<header id="top" class="top"></header>
+
+<section class="h2-hero">
+  <div class="wrap">
+    <div class="h2-txt">
+      <p>Development of Sensor(insitu)-based Drought Impact Assessment and Response Technology</p>
+      <h1>실측기반 가뭄영향평가 및<br>대응기술 개발</h1>
+      <a class="h2-btn" href="about.html">연구단 소개 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="h2-stats">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8a4a1c" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C8.5 8 6.5 11 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 11 15.5 8 12 3z"/></svg>
+        <div><span>가뭄 감시지역</span><b id="s1">–</b><em class="st" id="t1"></em></div></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="#e8892c"/><path d="M12 10v4M12 17v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><span>초단기 가뭄</span><b id="s2">–</b><em class="st" id="t2"></em></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8a4a1c" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+        <div><span>가뭄 전이</span><b id="s3">–</b><em class="st" id="t3"></em></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8a4a1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 14.5c3 0 6 1.8 6 5"/></svg>
+        <div><span>사회가뭄</span><b id="s4">–</b><em class="st" id="t4"></em></div></div>
+      <p class="h2-asof" id="asof"></p>
+    </div>
+  </div>
+</section>
+
+<main class="h2-main wrap">
+  <div id="err" class="err" hidden></div>
+
+  <section>
+    <div class="h2-t"><h2>주요 연구내용</h2></div>
+    <div class="h2-cards">
+      <a class="h2-card" href="service.html#mon">
+        <img src="img/card1.jpg" alt="">
+        <div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="13" width="10" height="14" rx="2" transform="rotate(45 24 20)"/><rect x="5" y="6" width="9" height="15" rx="1" transform="rotate(45 9.5 13.5)"/><rect x="29" y="20" width="9" height="15" rx="1" transform="rotate(45 33.5 27.5)"/><path d="M14 31a7 7 0 0 0 7 7M10 33a11 11 0 0 0 11 11"/></svg><div class="txt"><em>01</em><b>가뭄 감시 및 전이</b><small>가뭄 발생·진행·해소의 실시간 감시체계 구축</small></div></div>
+        <i class="h2-go" aria-hidden="true">→</i>
+      </a>
+      <a class="h2-card" href="service.html#st">
+        <img src="img/card2.jpg" alt="">
+        <div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16"/><path d="M24 27V17M24 27l7 5M20 5h8M24 5v6M37 12l3-3"/></svg>
+          <div class="txt"><em>02</em><b>초단기 가뭄</b><small>초단기 가뭄 탐지 및 예측기술 개발</small></div></div>
+        <i class="h2-go" aria-hidden="true">→</i>
+      </a>
+      <a class="h2-card" href="service.html#pdi">
+        <img src="img/card3.jpg" alt="">
+        <div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="17" r="5"/><path d="M5 40c0-7 5-12 12-12s12 5 12 12M28 29c7 0 15 3 15 11"/></svg><div class="txt"><em>03</em><b>사회 가뭄</b><small>언론 기반 체감가뭄 평가</small></div></div>
+        <i class="h2-go" aria-hidden="true">→</i>
+      </a>
+      <a class="h2-card" href="service.html#soil">
+        <img src="img/card4.jpg" alt="">
+        <div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40v12H4z"/><path d="M10 36h2M20 38h2M32 36h2"/><path d="M24 30V16"/><path d="M24 20c-6 0-10-3-11-9 6 0 10 3 11 9zM24 18c1-6 5-9 11-9-1 6-5 9-11 9z"/></svg><div class="txt"><em>04</em><b>실측 토양 수분</b><small>토양수분 관측망·위성 기반<br>밭 가뭄 감시</small></div></div>
+        <i class="h2-go" aria-hidden="true">→</i>
+      </a>
+    </div>
+  </section>
+
+  <div class="pv-mid">
+    <section>
+      <div class="h2-t"><h2>공지사항</h2><a class="more" href="#">더보기 →</a></div>
+      <ul class="h2-notice" id="notice"></ul>
+    </section>
+    <section>
+      <div class="h2-t"><h2>연구성과 및 자료</h2></div>
+      <div class="pv-tiles">
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>연구성과</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 17v-3M10 17v-5M14 17v-4M18 17V9"/><path d="M5 11l5-4 3 3 6-6M16 4h3v3"/></svg>성과물</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>매뉴얼</a>
+        <a href="data.html"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>데이터 다운로드</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="pv-orgs"><div class="wrap"><span>참여기관</span><b>중부대</b><b>건국대</b><b>경상대</b><b>우한대</b><b>한양대</b><b>세종대</b><b>POSTECH</b><b>국토연</b><b>HQ테크</b><b>인프라재난관리진흥원</b><b>베이지안웍스</b></div></section>
+
+<script src="common.js?v=2110"></script>
+<script src="notices.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+(async () => {
+  // 공지사항 — notices.js 를 고치면 바뀐다
+  $('notice').innerHTML = NOTICES.length ? NOTICES.slice(0, 3).map(n =>
+    `<li><span class="tag ${n.tag === '자료' ? 'data' : ''}">${n.tag}</span><span class="t">${n.title}</span><time>${n.date}</time></li>`).join('')
+    : '<li>등록된 공지가 없습니다</li>';
+  const na = () => ['s1','s2','s3','s4'].forEach(id => { const b = $(id); if (b.textContent === '–') { b.textContent = '집계 중'; b.className = 'na'; } });
+  // 숫자는 대시보드_자료갱신.bat 이 만든 summary.js 에서 (가뭄 정보 서비스 첫 화면과 같은 기준 월)
+  const sc = document.createElement('script');
+  sc.src = 'summary.js?t=' + Date.now();
+  sc.onload = () => { const S = window.SUMMARY || {};
+    const put = (id, v, u) => { if (v !== null && v !== undefined) $(id).innerHTML = `${v}<small>${u}</small>`; };
+    put('s1', S.s1, '곳 / 167'); put('s2', S.s2, '곳 / 167'); put('s3', S.s3, '곳 / 130'); put('s4', S.s4, '개 시·도 / 17');
+    ['t1','t2','t3','t4'].forEach(k => { if (S[k]) $(k).innerHTML = S[k].replace(/([+−-]\d+)/, m => `<i class="${m[0]==='+'?'up':'dn'}">${m}</i>`); });
+    if (S.asof) $('asof').textContent = S.asof.replace('-', '년 ') + '월 기준'; na(); };
+  sc.onerror = na;
+  document.body.appendChild(sc);
+})();
+</script>
+<script src="edit2.js?v=2"></script>
+</body>
+</html>

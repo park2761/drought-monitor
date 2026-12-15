@@ -1,0 +1,219 @@
+/* 메인 화면 — 디자인 캔버스(실측가뭄 홈페이지 메인 시안) 그대로 옮김. 메인에만 쓰임 */
+body.home2{background:#f4f6f7;color:#12202a;min-height:100vh;display:flex;flex-direction:column}
+body.home2 .wrap{max-width:1340px;margin:0 auto;padding:0 20px}
+
+/* 머리글 (common.js 가 그림) */
+body.home2 header.top .in{max-width:1340px;height:72px}
+body.home2 header.top .brand{font-size:22px;color:#12202a}
+body.home2 header.top .brand small{font-size:15px}
+body.home2 header.top nav{gap:20px}
+body.home2 header.top nav a{color:#12202a;font-size:16px}
+
+/* 대문 */
+.h2-hero{position:relative;height:382px;overflow:hidden;color:#fff;background:#6b5038 url(img/hero3.jpg) center 45%/cover no-repeat}
+.h2-hero .wrap{position:relative;height:100%}
+.h2-txt{position:absolute;left:20px;top:56px;width:720px;display:flex;flex-direction:column;gap:12px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.h2-txt p{margin:0;font-size:15px;line-height:1.45}
+.h2-txt h1{margin:0;font-size:60px;line-height:1.25;font-weight:700}
+.h2-btn{align-self:flex-start;margin-top:6px;background:#fff;color:#12202a;text-decoration:none;text-shadow:none;padding:11px 26px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.h2-btn:hover{background:#f3ebe0}
+.h2-stats{position:absolute;right:20px;top:128px;width:316px;height:212px;box-sizing:border-box;background:rgba(255,252,247,.95);color:#12202a;border-radius:18px;padding:20px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.h2-stats>div{display:flex;gap:10px;align-items:center}
+.h2-stats>div:nth-child(1){padding:0 12px 16px 0;border-right:1px solid #e6d9c8;border-bottom:1px solid #e6d9c8}
+.h2-stats>div:nth-child(2){padding:0 0 16px 14px;border-bottom:1px solid #e6d9c8}
+.h2-stats>div:nth-child(3){padding:16px 12px 0 0;border-right:1px solid #e6d9c8}
+.h2-stats>div:nth-child(4){padding:16px 0 0 14px}
+.h2-stats svg{width:34px;height:34px;flex:none}
+.h2-stats span{display:block;font-size:14px;font-weight:600;white-space:nowrap}
+.h2-stats b{display:block;font-size:29px;font-weight:700;line-height:1.2;white-space:nowrap}
+.h2-stats b small{font-size:14px;margin-left:2px;font-weight:700}
+
+/* 본문 */
+.h2-main{flex:1;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:26px;padding-top:26px;padding-bottom:30px}
+.h2-t{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.h2-t h2{margin:0;font-size:26px;font-weight:700}
+.h2-t::after{content:"";flex:1;height:1px;background:#c2cbd0;order:1}
+.h2-t .more{order:2;font-size:14px;color:#12202a;text-decoration:none}
+
+/* 연구내용 카드 */
+.h2-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.h2-card{position:relative;overflow:hidden;height:180px;box-sizing:border-box;padding:22px 24px;border-radius:16px;background:#fdf8f1;text-decoration:none;color:#12202a;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s}
+.h2-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+.h2-card>img{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%;object-fit:cover;object-position:center 65%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 50%);mask-image:linear-gradient(180deg,transparent 0%,#000 50%)}
+.h2-card .top{position:relative;display:flex;gap:12px;align-items:center}
+.h2-card .top svg{width:40px;height:40px;flex:none;fill:none;stroke:#8a4a1c;stroke-width:2.4;stroke-linecap:round}
+.h2-card b{display:block;font-size:21px;font-weight:700}
+.h2-card .top span{font-size:15px;line-height:1.5;color:#2c3a44}
+.h2-go{position:relative;margin-top:auto;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:20px;font-style:normal}
+
+/* 연구성과 띠 */
+.h2-band{position:relative;overflow:hidden;height:120px;border-radius:16px;color:#fff;display:flex;align-items:center;padding:0 40px;box-sizing:border-box;background:#7a5534 url(img/band.jpg) center/cover no-repeat}
+.h2-band .lead{width:350px;display:flex;align-items:center;gap:16px;flex:none}
+.h2-band h2{margin:0;font-size:26px;font-weight:700}
+.h2-band .lead a{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#12202a;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:18px}
+.h2-links{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:84px}
+.h2-links>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-decoration:none;font-size:20px;font-weight:600;border-left:1px solid rgba(255,255,255,.45)}
+.h2-links svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.h2-links a:hover{background:rgba(255,255,255,.1);border-radius:8px}
+
+/* 공지 · 참여기관 */
+.h2-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.h2-bottom>section:first-child{padding-right:36px;border-right:1px solid #dbe1e4}
+.h2-bottom>section+section{padding-left:36px}
+.h2-notice{list-style:none;margin:-6px 0 0;padding:0}
+.h2-notice li{display:flex;align-items:center;gap:18px;padding:9px 0;border-bottom:1px solid #e3e7e9;font-size:17px}
+.h2-notice .tag{flex:none;width:70px;text-align:center;background:#9a5f27;color:#fff;font-size:14px;border-radius:999px;padding:2px 0}
+.h2-notice .tag.data{background:#5e6d47}
+.h2-notice .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h2-notice time{color:#5f6c75}
+.h2-orgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.h2-orgs div{height:92px;background:#fff;border:1px solid #e3e7e9;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+
+@media (max-width:1100px){
+  .h2-hero{height:auto}.h2-hero .wrap{display:flex;flex-direction:column;gap:24px;padding-top:40px;padding-bottom:40px}
+  .h2-txt,.h2-stats{position:static;width:auto;max-width:720px}.h2-stats{max-width:340px}
+  .h2-txt h1{font-size:40px}
+  .h2-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h2-band{height:auto;flex-direction:column;align-items:stretch;padding:20px}
+  .h2-bottom{grid-template-columns:1fr;gap:26px}.h2-bottom>section{padding:0!important;border:0!important}
+}
+body.home2 .h2-main{padding-top:26px;padding-bottom:30px}
+/* 수정 2026-11-23 17:16 — 카드 사진: 오른쪽 아래에서 번지게, 통계 카드: 새싹 피하기 */
+body.home2 .h2-card>img{left:auto;right:0;bottom:0;width:78%;height:100%;object-position:center 70%;-webkit-mask-image:radial-gradient(ellipse 95% 90% at 100% 100%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 95% 90% at 100% 100%,#000 45%,transparent 100%)}
+body.home2 .h2-card{background:#fbf6ef}
+body.home2 .h2-hero{background-position:72% 45%}
+body.home2 .h2-stats b.na{font-size:15px;font-weight:500;color:#8a7b6b;padding-top:6px}
+/* ===== 다듬기 2026-11-23 17:18 — 시안 비율로: 글자 작게·가볍게, 여백 넉넉히 ===== */
+body.home2,body.home2 header.top{font-family:"Pretendard Variable",Pretendard,"IBM Plex Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.01em}
+body.home2 header.top .brand{font-size:19px;font-weight:700}
+body.home2 header.top .brand small{font-size:13px;font-weight:400}
+body.home2 header.top nav a{font-size:15px;font-weight:500}
+body.home2 .h2-hero{height:360px}
+body.home2 .h2-txt{top:58px;gap:10px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+body.home2 .h2-txt p{font-size:13px;letter-spacing:.02em;opacity:.92}
+body.home2 .h2-txt h1{font-size:44px;line-height:1.28;font-weight:700;letter-spacing:-.02em}
+body.home2 .h2-btn{margin-top:14px;padding:9px 22px;font-size:15px;font-weight:600}
+body.home2 .h2-stats{top:auto;bottom:40px;width:300px;height:auto;padding:18px 16px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+body.home2 .h2-stats svg{width:28px;height:28px}
+body.home2 .h2-stats span{font-size:12.5px;font-weight:500;color:#43535f}
+body.home2 .h2-stats b{font-size:24px}
+body.home2 .h2-stats b small{font-size:12.5px;font-weight:500}
+body.home2 .h2-main{gap:30px;padding-top:34px;padding-bottom:40px}
+body.home2 .h2-t{margin-bottom:14px}
+body.home2 .h2-t h2{font-size:20px}
+body.home2 .h2-t .more{font-size:13px;color:#5f6c75}
+body.home2 .h2-cards{gap:18px}
+body.home2 .h2-card{height:150px;padding:20px 22px;border-radius:14px;box-shadow:0 4px 14px rgba(60,40,20,.07)}
+body.home2 .h2-card .top{gap:10px}
+body.home2 .h2-card .top svg{width:30px;height:30px;stroke-width:2.2}
+body.home2 .h2-card b{font-size:17px}
+body.home2 .h2-go{width:34px;height:34px;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+body.home2 .h2-band{height:104px;border-radius:14px;padding:0 36px}
+body.home2 .h2-band h2{font-size:20px}
+body.home2 .h2-band .lead{width:300px}
+body.home2 .h2-band .lead a{width:30px;height:30px;font-size:14px}
+body.home2 .h2-links{height:72px}
+body.home2 .h2-links>*{gap:8px;font-size:14.5px;font-weight:500}
+body.home2 .h2-links svg{width:30px;height:30px;stroke-width:1.5}
+body.home2 .h2-notice li{font-size:14.5px;padding:10px 0;gap:14px}
+body.home2 .h2-notice .tag{width:52px;font-size:12px}
+body.home2 .h2-notice time{font-size:13.5px}
+body.home2 .h2-orgs{gap:12px;margin-top:18px}
+body.home2 .h2-orgs div{height:64px;font-size:16px!important;border-radius:10px;box-shadow:none}
+/* 통계 카드 키우기 2026-11-23 17:19 */
+body.home2 .h2-stats{width:370px;padding:22px 20px;bottom:36px}
+body.home2 .h2-stats>div:nth-child(1),body.home2 .h2-stats>div:nth-child(2){padding-bottom:18px}
+body.home2 .h2-stats>div:nth-child(3),body.home2 .h2-stats>div:nth-child(4){padding-top:18px}
+body.home2 .h2-stats svg{width:34px;height:34px}
+body.home2 .h2-stats span{font-size:14px}
+body.home2 .h2-stats b{font-size:30px}
+body.home2 .h2-stats b small{font-size:14px}
+body.home2 .h2-stats b.na{font-size:16px}
+/* 연구내용 카드: 사진은 오른쪽 아래 작은 동그라미로만 2026-11-23 17:20 */
+body.home2 .h2-card{height:124px;background:#fff}
+body.home2 .h2-card>img{left:auto;top:auto;right:18px;bottom:16px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+/* 대문 위아래 키우기 2026-11-23 17:21 */
+body.home2 .h2-hero{height:460px;background-position:72% 40%}
+body.home2 .h2-txt{top:96px}
+body.home2 .h2-stats{bottom:56px}
+/* 연구내용 카드 한 줄: 아이콘·제목 · 사진 · → 2026-11-23 17:22 */
+body.home2 .h2-card{height:80px;padding:0 16px 0 20px;flex-direction:row;align-items:center;gap:12px}
+body.home2 .h2-card .top{flex:1;min-width:0}
+body.home2 .h2-card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home2 .h2-card>img{position:static;order:2;flex:none;width:48px;height:48px}
+body.home2 .h2-go{order:3;margin-top:0;flex:none}
+body.home2 .h2-card{padding:0 12px 0 16px;gap:8px}
+body.home2 .h2-card .top{gap:8px}
+body.home2 .h2-card .top svg{width:26px;height:26px}
+body.home2 .h2-card b{font-size:16px;letter-spacing:-.03em}
+body.home2 .h2-card>img{width:44px;height:44px}
+body.home2 .h2-go{width:30px;height:30px;font-size:14px}
+/* 화면 조정판에서 고친 값 (2026-11-23 17:25) */
+body.home2 .h2-hero{height:421px}
+body.home2 .h2-hero{background-position-x:28%}
+body.home2 .h2-hero{background-position-y:100%}
+body.home2 .h2-txt h1{font-size:61px}
+body.home2 .h2-txt p{font-size:14px}
+body.home2 .h2-txt{top:46px}
+body.home2 .h2-stats{width:361px}
+body.home2 .h2-stats{bottom:20px}
+body.home2 .h2-stats b,body.home2 .h2-stats b.na{font-size:20px}
+body.home2 .h2-stats span{font-size:15px}
+body.home2 .h2-card{height:86px}
+body.home2 .h2-card b{font-size:22px}
+body.home2 .h2-card .top svg{width:32px;height:32px}
+body.home2 .h2-card>img{width:47px;height:47px;}
+body.home2 .h2-band{height:84px}
+body.home2 .h2-links>*{font-size:16px}
+body.home2 .h2-notice li{font-size:13px}
+body.home2 .h2-orgs div{height:40px}
+body.home2 .h2-orgs div{font-size:11px!important}
+/* 대문 사진 왼쪽으로 살짝 (2026-11-23 17:29) — 사진을 조금 키우고 오른쪽 부분을 보여줌 */
+body.home2 .h2-hero{background-size:max(112%, 1720px) auto;background-position-x:75%}
+/* 대문 사진: 크기는 그대로(화면 폭 기준), 왼쪽으로만 이동 (2026-11-23 17:31)
+   hero4.jpg = hero3 오른쪽을 15% 이어 붙인 사진. background-position-x 를 키우면 더 왼쪽으로 감 */
+body.home2 .h2-hero{background-image:url(img/hero4.jpg);background-size:auto max(calc(100vw / 4.085), 100%);background-position-x:50%}
+/* 대문 사진 교체 hero5.jpg (2026-11-23 17:32) */
+body.home2 .h2-hero{background-image:url(img/hero5.jpg);background-size:cover;background-position:50% 55%}
+body.home2 .h2-hero{background-position:50% 30%}
+/* 대문 사진 위에 한 겹 (덜 쨍하게) 2026-11-23 17:33 — 진하기는 .30 / .45 숫자로 조절 */
+body.home2 .h2-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(35,24,14,.45) 0%,rgba(35,24,14,.15) 55%,rgba(35,24,14,.05) 100%),rgba(60,44,30,.30);
+  -webkit-backdrop-filter:saturate(.8);backdrop-filter:saturate(.8)}
+body.home2 .h2-hero .wrap{z-index:1}
+/* 대문 사진 크기 그대로 왼쪽으로 조금 (2026-11-23 17:34) — hero6 = hero5 오른쪽 15% 이어붙임.
+   background-position 첫 숫자(50%)를 키우면 더 왼쪽, 줄이면 덜 */
+body.home2 .h2-hero{background-image:url(img/hero6.jpg);background-size:max(115%, 1460px) auto;background-position:50% 30%}
+body.home2 .h2-hero{background-position:30% 30%}
+/* ===== 아래 구성 변경 2026-11-23 17:46 — 번호형 카드 · 공지|자료 타일 · 참여기관 띠(하단바 대신) ===== */
+/* 미리보기: 아래 구성 */
+body.home2 .h2-card{height:112px;padding:0 20px 0 22px;gap:14px;background:#fff}
+body.home2 .h2-card .top{align-items:center;gap:14px}
+body.home2 .h2-card .top svg{width:34px;height:34px}
+body.home2 .h2-card .txt{display:flex;flex-direction:column;min-width:0}
+body.home2 .h2-card .txt em{font-style:normal;font-size:12px;font-weight:700;color:#9a5f27;letter-spacing:.06em}
+body.home2 .h2-card .txt b{font-size:18px;margin:1px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home2 .h2-card .txt small{font-size:13px;color:#5f6c75;line-height:1.35}
+body.home2 .h2-card>img{width:56px;height:56px}
+body.home2 .h2-go{display:none}
+.pv-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.pv-mid>section:first-child{padding-right:36px;border-right:1px solid #dbe1e4}
+.pv-mid>section+section{padding-left:36px}
+.pv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pv-tiles a{height:104px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(60,40,20,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#12202a;text-decoration:none;font-size:14.5px;font-weight:600}
+.pv-tiles a:hover{background:#fbf3e8}
+.pv-tiles svg{width:30px;height:30px;fill:none;stroke:#8a4a1c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pv-orgs{background:#e9ecee;border-top:1px solid #dbe1e4}
+.pv-orgs .wrap{display:flex;align-items:center;gap:56px;height:76px}
+.pv-orgs span{font-size:14px;font-weight:700;color:#43535f;padding-right:28px;border-right:1px solid #c2cbd0}
+.pv-orgs b{font-size:18px;font-weight:700}
+body.home2 .foot{margin-top:0}
+.pv-orgs{margin-top:auto}
+.pv-orgs .wrap{height:58px;gap:40px}
+.pv-orgs span{font-size:12.5px;padding-right:22px}
+.pv-orgs b{font-size:14.5px}
+/* 한 화면에 맞추기 (1920×1080, 100%) 2026-11-23 17:47 — 대문 아래 간격만 줄임 */
+body.home2 .h2-main{padding-top:22px;padding-bottom:22px;gap:20px}
+body.home2 .h2-t{margin-bottom:10px}
+/* 대문 제목 "및"만 작게 2026-11-23 18:09 */
+body.home2 .h2-txt h1 .and{font-size:.62em;font-weight:600;vertical-align:.08em;margin-left:.05em}
