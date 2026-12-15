@@ -240,7 +240,7 @@
       '<section class="cc"><div class="rsum"><b>이번 호 개요</b><p>전국 ' + sds.length + '/17개 시도, ' + r.nsg + '개 시군구에서 가뭄 관련 기사 ' + r.n.toLocaleString() + '건이 감지되었습니다.' +
       (top ? ' 기사가 가장 많은 곳은 <em>' + top[0] + '(' + top[1] + '건)</em>이며,' : '') + ' 주요 영향 분야는 <em>' + im3 + '</em>입니다.</p><div class="kw">' + r.kw.map(function (k) { return '#' + esc(k); }).join(' ') + '</div></div>' +
       '<div class="rgrid"><div><div class="mapw rmap">' + repMap(r) + '</div><div class="rlg">' + ['0', '1~9', '10~29', '30~59', '60~99', '100~'].map(function (t, i) { return '<span><i style="background:' + RCOL[i] + '"></i>' + t + '</span>'; }).join('') + '<small>시도별 기사 수</small></div>' +
-      '<div class="subhead" style="margin-top:14px">전국 영향 분야</div>' + r.im.map(function (x) { return '<div class="rb"><span>' + x[0] + '</span><span class="bar"><i style="width:' + Math.round(x[1] / mi * 100) + '%;background:#c8352b"></i></span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      '</div>' +
       '<div><div class="subhead">시도별 현황 <small>기사 많은 순 · 지도나 이름을 누르면 펼쳐집니다</small></div>' + sds.map(function (s) {
         var q = r.sx[s], on = ST.rs === s, qm = q.im[0] ? q.im[0][1] : 1;
         return '<div class="rsd' + (on ? ' on' : '') + '"><button type="button" data-rs="' + s + '"><i style="background:' + rcol(q.n) + '"></i><b>' + s + '</b><span><em>' + q.n + '</em>건</span><span class="rs">' + q.im.slice(0, 2).map(function (x) { return x[0]; }).join(' · ') + '</span><span class="rs2">' + q.sg.slice(0, 3).map(function (x) { return x[0]; }).join(' · ') + '</span><u>' + (on ? '접기 ▴' : '펼치기 ▾') + '</u></button>' +
@@ -248,7 +248,7 @@
             '<div class="subhead" style="margin-top:10px">영향 분야</div>' + q.im.map(function (x) { return '<div class="rb"><span>' + x[0] + '</span><span class="bar"><i style="width:' + Math.round(x[1] / qm * 100) + '%;background:#c8352b"></i></span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
             '<div><div class="subhead">최근 기사</div><ul class="nws">' + q.art.map(function (a) { return '<li><a href="' + esc(a[2]) + '" target="_blank" rel="noopener">' + esc(a[1]) + '</a><small>' + a[0].replace(/-/g, '.') + ' · ' + a[3] + '</small></li>'; }).join('') + '</ul></div></div>' : '') + '</div>';
       }).join('') + (none.length ? '<div class="dnote" style="margin-top:8px">기사 없음 : ' + none.join(' · ') + '</div>' : '') + '</div></div>' +
-      '<div class="dnote" style="margin-top:10px">지역·영향 분야가 태깅된 기사 기준(기타 제외)으로 다시 집계한 값이라 플랫폼 숫자와 조금 다를 수 있습니다</div></section>';
+      '</section>';
     return h;
   }
   function dRep() { var r = ST.rp && P.rep.filter(function (x) { return x.m === ST.rp; })[0]; if (r) return repDetail(r);
