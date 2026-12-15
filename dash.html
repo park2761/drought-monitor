@@ -250,6 +250,22 @@ button.smw .bd{font-size:11px;padding:0 6px;border-radius:5px;font-weight:700}
 .t1 .mstrip .c{height:30px}.t1 .mstrip .lb{font-size:13px}.t1 .mstrip .msg{row-gap:5px}
 .t1rain{margin-top:16px;border:1.5px dashed #d9cfc4;border-radius:10px;padding:9px 12px}.t1rain .h{font-size:12.5px;font-weight:800;color:var(--head)}.t1rain .h em{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#b0a596;border-radius:99px;padding:1px 7px;margin-left:4px}
 .t1rain .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}.t1rain .g>div{padding:8px 12px!important}.t1rain b{font-size:20px!important}.t1rain .g>div{background:#faf7f3;border-radius:8px;padding:5px 8px}.t1rain small{display:block;font-size:10.5px;color:var(--muted)}.t1rain b{font-size:16px;font-weight:900;color:#b0a596}.t1rain b i{font-style:normal;font-size:11px;margin-left:1px}.t1rain p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.sdm{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(9,auto);column-gap:18px;row-gap:0;max-height:none!important;overflow:visible!important}
+.sdr{grid-template-columns:34px minmax(0,1fr) 38px 34px!important;padding:1px 4px!important;font-size:12px!important}.sdr .b{height:8px!important}.sdr .v{font-size:12.5px!important}.sdr .nw{font-size:10.5px!important}
+.t1rain{border:0!important;background:var(--soft);padding:12px 14px!important}.t1rain .g>div{background:#fff!important}.t1msg2{font-size:13px;line-height:1.6;color:var(--ink);padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #e6ddd1}
+.t1rain .g b{font-size:18px!important;font-weight:900;color:#b0a596}.t1rain .t1msg2 b{font-size:inherit!important;color:var(--head)!important;font-weight:800}
+.t1rain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:0!important;align-items:start}.t1msg2{border-bottom:0!important;padding:0!important;margin:0!important}.t1msg2 .k{display:block;font-size:11.5px;font-weight:800;color:#b0874f;margin-bottom:2px}
+.t1rr{border-left:1px solid #e6ddd1;padding-left:16px}.t1rain .g{margin:6px 0 2px!important}.t1rain .g>div{padding:6px 10px!important}
+.t1 .mstrip .c{height:24px!important}
+.t1blks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.t1blk{background:#faf7f3;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.t1blk span{font-size:11.5px;color:var(--muted)}.t1blk b{font-size:15.5px;font-weight:800;color:var(--head)}.t1blk .r{color:var(--s4)}.t1blk .g{color:#2f63a6}
+.t1blk b span{font-size:inherit!important}.t1blk b span.r{color:var(--s4)!important}.t1blk b span.g{color:#2f63a6!important}.t1blk b{white-space:nowrap;letter-spacing:-.02em}
+.region.t1reg{background:transparent!important;box-shadow:none!important;padding:0!important}
+.t1{gap:10px!important}.t1c{background:var(--panel);border-radius:12px;box-shadow:var(--shadow);padding:12px 16px;min-width:0}
+.t1grid{gap:10px!important;grid-template-columns:330px minmax(0,1fr)!important}.t1grid .t1rh{margin-bottom:10px}.t1grid .t1rh h2{font-size:18px}
+.t1rain.t1c{background:var(--panel)!important;padding:12px 16px!important}.t1rain .g>div{background:var(--soft)!important}
+.t1past{gap:10px!important}.t1p{background:var(--panel)!important;box-shadow:var(--shadow);border-radius:12px!important}
+.t1grid .t1rh{flex-wrap:wrap;row-gap:2px}.t1grid .t1rh h2{white-space:nowrap}.t1grid .t1tr{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -1548,7 +1564,7 @@ function summary(){
     html=rhead(name,'',sub.replace('class="tr same"','class="tr same" id="hSub"'),'/expert/status')+'<div class="mgrid"><div class="mleft" id="hWrap">'+
       '<div class="chartbox"><div class="ct"><span>가뭄 시군구 비율 · '+HD[0].slice(0,4)+'~'+HD[hlast(S.hk)].slice(0,4)+'</span><small>'+HKN[S.hk].n+(ki===3?' (밭은 이력 없음)':'')+' · 누르면 그 시점으로</small></div><div class="chart" id="hchart"><svg id="hsvg" role="img" aria-label="가뭄 시군구 비율 이력"></svg><div class="tip" id="htip" hidden></div></div>'+histSlider()+'</div>'+
       '</div>'+
-      damsBox(false)+'<div class="hsc"><div class="ct sm"><span>'+HD[S.ht]+' 한눈에</span><small>'+HKN[S.hk].n+' · '+(S.sd?esc(shortSd(S.sd)):'전국')+'</small></div>'+htileHtml(htiles(S.hk,S.ht,S.sd||null))+'</div></div>';
+      damsBox(false)+'</div>';
 
   } else if(S.ax==='st'){
     cfg=null;
@@ -1690,8 +1706,8 @@ function monT1(r){ var mi=Math.max(EM[0],0), v=r.v[0][mi], sv=v===null?-1:stg(v)
   var diag='<div class="t1d"><div class="t1big s'+Math.max(sv,0)+'">'+(sv<0?'<span class="bd stx">–</span>':'<span class="t1bd" style="background:'+['#dcebd3','var(--s1)','var(--s2)','var(--s3)','var(--s4)'][sv]+';color:'+(sv===0?'#4d6b40':sv===2?'#3a2a00':'#fff')+'">'+SN[sv]+'</span>')+'<div><b>'+fmt(v)+'</b><span>통합가뭄지수 · '+M[mi]+'</span></div></div>'+
     kv('가뭄 지속',run?run+'개월째':'없음')+kv('경계 진입',ent>=0?M[ent]:'–')+
     kv('3개월 전 대비',g===null?'–':'<span class="'+(g<=-0.1?'r':g>=0.1?'g':'')+'">'+(g<=-0.1?'▼ 악화 ':g>=0.1?'▲ 호전 ':'비슷 ')+Math.abs(g).toFixed(2)+'</span>')+
-    kv('전이확률',r.hy?'수문 '+(th===null?'–':th+'%')+' · 농업 '+(ta===null?'–':ta+'%'):'산출 대상 아님')+
-    '<div class="t1msg">'+monMsg(r)+'</div></div>';
+    kv('전이확률',r.hy?'수문 '+(th===null?'–':th+'%')+'·농업 '+(ta===null?'–':ta+'%'):'산출 대상 아님')+
+    '</div>';
   var gg=IDX.map(function(x,k){ var m2=EM[k], a=m2<0?null:r.v[k][m2], b=m2>0?r.v[k][m2-1]:null, s2=a===null?-1:stg(a), d=(a===null||b===null)?null:a-b, pos=a===null?null:(Math.min(2,Math.max(-4,a))+4)/6*100;
     return '<div class="t1g"><span class="n">'+x.b+'<small>'+x.s+'</small></span><span class="sc">'+(pos===null?'':'<i style="left:'+pos.toFixed(0)+'%"></i>')+'</span><b>'+(a===null?'–':(a>0?'+':'')+a.toFixed(2))+'</b>'+(s2<0?'<span class="bd stx">–</span>':badge(s2,SN[s2]))+'<span class="d'+(d!==null&&d<=-0.1?' r':'')+'">'+(d===null?'':Math.abs(d)<0.1?'비슷':(d<0?'▼ ':'▲ ')+Math.abs(d).toFixed(2))+'</span></div>'; }).join('');
   var j=HIX[r.code], past='';
@@ -1704,10 +1720,9 @@ function monT1(r){ var mi=Math.max(EM[0],0), v=r.v[0][mi], sv=v===null?-1:stg(v)
     past='<div class="t1past">'+pt('가장 오래 이어진 가뭄',r1?r1[0]:0,'개월',r1?HD[r1[1]]+'부터'+(r2?' · 그다음 '+r2[0]+'개월('+HD[r2[1]]+')':''):'기록 없음')+
       pt(HD[0].slice(0,4)+'년 이후 가뭄이었던 비율',tot?(dry/tot*100).toFixed(1):'–','%',tot+'개월 중 '+dry+'개월')+
       pt('가장 낮았던 값',lo?lo[0].toFixed(1):'–','',lo?HKN[lo[2]].b+' · '+HD[lo[1]]:'')+'</div>'; }
-  return '<div class="t1"><div class="t1rh"><h2>'+esc(label(r))+'</h2>'+(sv<0?'':badge(sv,SN[sv]))+(function(){ var pv=mi>0?r.v[0][mi-1]:null, ps=pv===null?-1:stg(pv); if(ps<0||sv<0) return ''; return '<span class="t1tr'+(sv>ps?' r':sv<ps?' g':'')+'">'+(sv>ps?'▼ 전월 대비 악화 · ':sv<ps?'▲ 전월 대비 호전 · ':'전월과 같음 · ')+SN[ps]+' → '+SN[sv]+'</span>'; })()+'</div>'+
-    '<div class="t1grid">'+diag+'<div><div class="t1t">최근 12개월 <small>위에서 아래로 번지면 전이</small></div>'+monStrip(r,true).replace(/<div class="ct">.*?<\/div>/,'')+'<div class="t1rain"><div class="h">비가 얼마나 와야 풀리나 <em>준비 중</em></div>'+
+  return '<div class="t1"><div class="t1grid"><div class="t1c"><div class="t1rh"><h2>'+esc(label(r))+'</h2>'+(sv<0?'':badge(sv,SN[sv]))+(function(){ var pv=mi>0?r.v[0][mi-1]:null, ps=pv===null?-1:stg(pv); if(ps<0||sv<0) return ''; return '<span class="t1tr'+(sv>ps?' r':sv<ps?' g':'')+'">'+(sv>ps?'▼ 전월 대비 악화 · ':sv<ps?'▲ 전월 대비 호전 · ':'전월과 같음 · ')+SN[ps]+' → '+SN[sv]+'</span>'; })()+'</div>'+diag+'</div><div class="t1c"><div class="t1t">최근 12개월 <small>위에서 아래로 번지면 전이</small></div>'+monStrip(r,true).replace(/<div class="ct">.*?<\/div>/,'')+'</div></div>'+'<div class="t1rain t1c"><div class="t1msg2"><span class="k">지금 이 지역은</span>'+monMsg(r)+'</div><div class="t1rr"><div class="h">비가 얼마나 와야 풀리나 <em>준비 중</em></div>'+
       '<div class="g"><div><small>정상 회복에 필요한 비</small><b>–<i>mm</i></b></div><div><small>평년 한 달치 대비</small><b>–<i>배</i></b></div><div><small>그런 비가 올 확률</small><b>–</b></div></div>'+
-      '<p>매달 강수량 자료를 연결하면 다음 달 필요 강수량과 확률이 여기에 나옵니다.</p></div>'+'</div></div>'+past+'</div>';
+      '<p>매달 강수량 자료를 연결하면 다음 달 필요 강수량과 확률이 나옵니다.</p></div></div>'+past+'</div>';
 }
 function monMsg(r){ var a=cur(r,1), b=cur(r,2), c=cur(r,3), h=cur(r,4), sa=a===null?-1:stg(a), sb=b===null?-1:stg(b), sc=c===null?-1:stg(c), sAg=Math.max(sb,sc), sh=h===null?-1:stg(h), agN=sb>=sc?'논':'밭';
   if(sa<=0 && (sAg>=1||sh>=1)) return '기상가뭄은 <b>아닙니다</b>. 다만 '+(sAg>=sh?'<b>'+agN+' 가뭄('+SN[sAg]+')</b>':'<b>수문 가뭄('+SN[sh]+')</b>')+'이 남아 있어, 비가 와도 <b>땅과 저수지가 회복되는 데는 더 걸립니다.</b>';
@@ -1961,7 +1976,7 @@ function drawRegion(){
   if(S.ax==='soil'){ var _m=document.querySelector('.mid'); if(_m) _m.classList.remove('pgone'); var _r=$('region'); _r.classList.remove('pdreg'); _r.innerHTML=soilRegion(); requestAnimationFrame(soilDraw); return; }
   requestAnimationFrame(trimIhl);
   var _md=document.querySelector('.mid'); if(_md) _md.classList.toggle('pgone', (S.ax==='pdi' && !!S.sd) || (S.ax==='mon' && !!S.code));
-  var _rg=document.getElementById('region'); if(_rg) _rg.classList.toggle('pdreg', S.ax==='pdi' && !!S.sd);
+  var _rg=document.getElementById('region'); if(_rg){ _rg.classList.toggle('pdreg', S.ax==='pdi' && !!S.sd); _rg.classList.toggle('t1reg', S.ax==='mon' && !!S.code); }
   var sum = (S.ax!=='hist' && !S.code && !(S.ax==='pdi' && S.sd)) ? summary() : null;
   var r = S.code ? BY[S.code] : SC[0], html='', cfg=null;
   if(S.ax==='hist'){ html = S.code ? histRegion(r) : histSummary(); }
