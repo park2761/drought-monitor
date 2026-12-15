@@ -724,6 +724,8 @@ table.dt td.k svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-w
     var h = '<div class="stp" style="grid-template-columns:96px repeat(' + n + ',minmax(0,1fr))"><span></span>' + ms.map(function (i, j) { var m = M[i]; return '<span class="hh">' + (j === 0 || m.slice(5) === '01' ? "'" + m.slice(2, 4) + '.' + (+m.slice(5)) : +m.slice(5)) + '</span>'; }).join('');
     h += '<div class="gl" style="color:#2f5fb3">우리 지표</div>';
     h += row('통합가뭄지수', one ? 'IDI' : 'IDI · 건조한 20% 지역', function (i) { var v = one ? sc[0].v[0][i] : pct20(sc, 0, i); return stCell(stg(v), '', M[i] + ' 통합 ' + (v === null ? '–' : v.toFixed(2))); });
+    h += row('기상 가뭄', 'SPI6', function (i) { var v = one ? sc[0].v[1][i] : pct20(sc, 1, i); return stCell(stg(v), '', M[i] + ' 기상 ' + (v === null ? '–' : v.toFixed(2))); });
+    h += row('농업 가뭄', 'SRSI-A · 논', function (i) { var v = one ? sc[0].v[2][i] : pct20(sc, 2, i); return stCell(stg(v), '', M[i] + ' 논 ' + (v === null ? '–' : v.toFixed(2))); });
     h += row('수문 가뭄', 'SRSI-H', function (i) { var v = one ? sc[0].v[4][i] : pct20(sc, 4, i); return stCell(stg(v), '', M[i] + ' 수문 ' + (v === null ? '–' : v.toFixed(2))); });
     h += row('초단기 가뭄', '확률 80%↑ 일수', function (i) { var m = M[i], c = 0, mx = 0; sc.forEach(function (r) { var q = (STSP[r.code] || {})[m] || 0; if (q > mx) mx = q; }); c = mx; return c ? '<div class="c b4" title="' + m + ' 초단기 80%↑ 최대 ' + c + '일">' + c + '</div>' : '<div class="c b0" title="' + m + '"></div>'; });
     h += row('체감가뭄지수', sdS ? sdS + ' · PDI' : '시도 중 최고 · PDI', function (i) { var pi = P.months.indexOf(M[i]); if (pi < 0) return '<div class="c na" title="' + M[i] + ' 체감가뭄은 2020년부터"></div>';
