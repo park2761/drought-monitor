@@ -269,12 +269,34 @@
     return '<div class="mbar"><span class="ml0">기준 월</span><button type="button" data-mm="-1" aria-label="이전 달"' + (i <= 0 ? ' disabled' : '') + '>‹</button><select id="mselY" aria-label="기준 연도">' + ys.map(function (x) { return '<option value="' + x + '"' + (x === y ? ' selected' : '') + '>' + x + '년</option>'; }).join('') + '</select><select id="mselM" aria-label="기준 월">' +
       ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(function (mm) { var ok = MS.indexOf(y + '-' + mm) >= 0; return '<option value="' + mm + '"' + (ok ? '' : ' disabled') + (TM.slice(5) === mm ? ' selected' : '') + '>' + (+mm) + '월</option>'; }).join('') + '</select><button type="button" data-mm="1" aria-label="다음 달"' + (i >= MS.length - 1 ? ' disabled' : '') + '>›</button></div>'; }
   function setMonth(m) { if (MS.indexOf(m) < 0) return; TM = m; ST.rx = null; TODAY = eom(m); WFS = P.wf.series.filter(function (r) { return r[0] <= TODAY; }); render(); }
+  function dApi() {
+    var B = 'https://open-api.infradna.io.kr/api/v1/', y = NM.slice(0, 4), m = String(+NM.slice(5)), pm = String(+addM(NM, -1).slice(5)), py = addM(NM, -1).slice(0, 4);
+    var A = [
+      ['농산물', '월간 시장 가격·반입량 예측', 'agrimarket/market-price', 'year, month, location', 'year=' + y + '&month=' + m + '&location=강릉'],
+      ['농산물', '일자별 가격 예측', 'agrimarket/daily-price', 'year, month, location', 'year=' + y + '&month=' + m + '&location=강릉'],
+      ['농산물', '일간 시장 반입량·가격 추이', 'agrimarket/daily-market', 'year, month, location', 'year=' + y + '&month=' + m + '&location=강릉'],
+      ['신선식품', '신선 채소 물가지수 (시도별)', 'freshfood/fresh-vegetable', 'year, month', 'year=' + py + '&month=' + pm],
+      ['신선식품', '신선 과실 물가지수 (시도별)', 'freshfood/fresh-fruit', 'year, month', 'year=' + py + '&month=' + pm],
+      ['수력발전', '댐별 월간 발전량·저수량 예측', 'hydropower/monthly-predict', 'year, month, damName', 'year=' + y + '&month=' + m + '&damName=합천'],
+      ['수력발전', '댐별 전월·전년 대비 비교', 'hydropower/monthly-comparison', 'year, month, damName', 'year=' + py + '&month=' + pm + '&damName=합천'],
+      ['수력발전', '댐별 월간 발전 실적 (누계)', 'hydropower/monthly-generation', 'year, damName', 'year=' + y + '&damName=합천'],
+      ['수력발전', '댐별 월간 수위·저수량', 'hydropower/monthly-reservoir', 'year, damName', 'year=' + y + '&damName=합천'],
+      ['산불위험', '시군구 산불위험지수 예보', 'wild-fire-risk/forecast', '없음', ''],
+      ['산불위험', '산불 관련 뉴스 기사', 'wild-fire-risk/news-article', 'year, month', 'year=' + y + '&month=' + m]];
+    var CC = { '농산물': '#5f8a4a', '신선식품': '#d9902f', '수력발전': '#2f5fb3', '산불위험': '#c8352b' };
+    function url(a) { return B + a[2] + (a[4] ? '?' + a[4] : ''); }
+    return '<div class="ct"><h2>Open API</h2><small>출처 : 가뭄영향정보플랫폼 · 인증키 없이 공개 조회</small><a class="lk" href="https://infradna.io.kr/?view=api" target="_blank" rel="noopener">API 센터 바로가기 ›</a></div>' +
+      '<section class="cc"><div class="apin">기본 주소 <code>' + B + '</code> · 모든 요청은 GET, 응답은 JSON <code>{ result, data, error }</code> · 지역 예 : 강릉·합천 · 댐 예 : ' + DAMS.join('·') + '</div>' +
+      '<table class="apit"><thead><tr><th>분야</th><th>제공 정보</th><th>엔드포인트</th><th>요청 값</th><th>예시</th></tr></thead><tbody>' +
+      A.map(function (a) { return '<tr><td><span class="apk" style="background:' + CC[a[0]] + '">' + a[0] + '</span></td><td><b>' + a[1] + '</b></td><td><code>/' + a[2] + '</code></td><td>' + a[3] + '</td><td><a href="' + esc(url(a)) + '" target="_blank" rel="noopener">결과 보기 ›</a></td></tr>'; }).join('') +
+      '</tbody></table><div class="dnote" style="margin-top:10px">예시를 누르면 새 창에서 응답(JSON)이 열립니다</div></section>';
+  }
   function renderD() {
-    var T = [['sum', '종합 현황', '정형 데이터', '가뭄 영향 지표와 리포트 한눈에'], ['idx', '예측·지수', '정형 데이터', '농산물·발전량 예측, 산불·물가 지수'], ['rep', '가뭄영향 리포트', '비정형 데이터', '뉴스 기사로 본 월별 가뭄 영향'], ['docs', '가뭄 자료실', '비정형 데이터', '보고서·정책·연구 자료']];
+    var T = [['sum', '종합 현황', '정형 데이터', '가뭄 영향 지표와 리포트 한눈에'], ['idx', '예측·지수', '정형 데이터', '농산물·발전량 예측, 산불·물가 지수'], ['rep', '가뭄영향 리포트', '비정형 데이터', '뉴스 기사로 본 월별 가뭄 영향'], ['docs', '가뭄 자료실', '비정형 데이터', '보고서·정책·연구 자료'], ['api', 'Open API', 'API', '']];
     var btn = function (t) { return '<button type="button" data-dt="' + t[0] + '" class="' + (ST.dt === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; };
-    var h = '<div class="dtab"><div class="dg"><em>정형 데이터</em><div>' + T.slice(0, 2).map(btn).join('') + '</div></div><i></i><div class="dg"><em>비정형 데이터</em><div>' + T.slice(2).map(btn).join('') + '</div></div></div>';
+    var h = '<div class="dtab"><div class="dg"><em>정형 데이터</em><div>' + T.slice(0, 2).map(btn).join('') + '</div></div><i></i><div class="dg"><em>비정형 데이터</em><div>' + T.slice(2, 4).map(btn).join('') + '</div></div><i></i><div class="dg"><em>데이터 연계</em><div>' + T.slice(4).map(btn).join('') + '</div></div></div>';
     h = '<div class="dbar">' + h + (ST.dt === 'sum' || ST.dt === 'idx' ? mbar() : '') + '</div>';
-    if (ST.dt === 'sum') h += dSum(); else if (ST.dt === 'idx') h += dIdx(); else if (ST.dt === 'docs') h += dDocs();
+    if (ST.dt === 'sum') h += dSum(); else if (ST.dt === 'idx') h += dIdx(); else if (ST.dt === 'docs') h += dDocs(); else if (ST.dt === 'api') h += dApi();
     else if (ST.dt === 'rep') h += dRep(); else h += '<section class="cc"><div class="ct"><h2>가뭄영향 리포트</h2><small>뉴스 기사 자동 분석 · 월간</small></div><div class="dm-na" style="padding:30px;text-align:center;color:var(--muted)">리포트 자료가 아직 없습니다 · 내려받은 DB의 월간 리포트 표(drought_monthly_report 등)가 비어 있습니다</div></section>';
     return h;
   }
