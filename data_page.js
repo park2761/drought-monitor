@@ -252,7 +252,7 @@
     return h;
   }
   function dRep() { var r = ST.rp && P.rep.filter(function (x) { return x.m === ST.rp; })[0]; if (r) return repDetail(r);
-    var RP = P.rep.filter(function (x) { return x.m <= TM; });
+    var RP = P.rep;
     return '<div class="ct"><h2>가뭄영향 리포트</h2><small>뉴스 기사를 분석해 매월 만든 리포트 · ' + RP.length + '건</small></div><section class="cc">' + (RP.length ? RP.map(function (x) { return repRow(x, false).replace('data-rx=', 'data-rp=').replace('펼치기 ▾', '보기 ›'); }).join('') : '<div class="dnote">이 달까지 나온 리포트가 없습니다</div>') + '</section>'; }
   function docCard(d) { return '<div class="doc"><b>' + esc(d[1]) + '</b><div class="m">' + esc(d[2]) + ' · 수정일 ' + d[3].replace(/-/g, '.') + ' · 조회 ' + d[6] + '</div>' + (d[8] || []).map(function (x) { return '<span class="tg" style="background:#1e3252;color:#fff">' + x + '</span> '; }).join('') + '<span class="tg">문서성격 ' + d[4] + '</span> <span class="tg">주제 ' + d[5] + '</span> <span class="tg">출처 ' + d[7] + '</span></div>'; }
   function dDocs() {
@@ -273,7 +273,7 @@
     var T = [['sum', '종합 현황', '정형 데이터', '가뭄 영향 지표와 리포트 한눈에'], ['idx', '예측·지수', '정형 데이터', '농산물·발전량 예측, 산불·물가 지수'], ['rep', '가뭄영향 리포트', '비정형 데이터', '뉴스 기사로 본 월별 가뭄 영향'], ['docs', '가뭄 자료실', '비정형 데이터', '보고서·정책·연구 자료']];
     var btn = function (t) { return '<button type="button" data-dt="' + t[0] + '" class="' + (ST.dt === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; };
     var h = '<div class="dtab"><div class="dg"><em>정형 데이터</em><div>' + T.slice(0, 2).map(btn).join('') + '</div></div><i></i><div class="dg"><em>비정형 데이터</em><div>' + T.slice(2).map(btn).join('') + '</div></div></div>';
-    h = '<div class="dbar">' + h + mbar() + '</div>';
+    h = '<div class="dbar">' + h + (ST.dt === 'sum' || ST.dt === 'idx' ? mbar() : '') + '</div>';
     if (ST.dt === 'sum') h += dSum(); else if (ST.dt === 'idx') h += dIdx(); else if (ST.dt === 'docs') h += dDocs();
     else if (ST.dt === 'rep') h += dRep(); else h += '<section class="cc"><div class="ct"><h2>가뭄영향 리포트</h2><small>뉴스 기사 자동 분석 · 월간</small></div><div class="dm-na" style="padding:30px;text-align:center;color:var(--muted)">리포트 자료가 아직 없습니다 · 내려받은 DB의 월간 리포트 표(drought_monthly_report 등)가 비어 있습니다</div></section>';
     return h;
